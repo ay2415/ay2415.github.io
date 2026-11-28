@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="All GitHub projects and case studies by Aashrith Sai Yamsani across AI, Software Engineering, Machine Learning, and Data Analytics.">
+  <title>All Projects | Aashrith Sai Yamsani</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Aashrith Sai</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="index.html#focus">What I Do</a></li>
+        <li><a href="index.html#projects">Featured</a></li>
+        <li><a href="projects.html" class="active">All Projects</a></li>
+        <li><a href="index.html#experience">Experience</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="https://github.com/ay2415" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">GitHub ↗</a>
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="Switch color theme">
+          <svg class="moon-icon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
+          <svg class="sun-icon" viewBox="0 0 24 24"><path d="M12 18a6 6 0 1 1 0-12 6 6 0 0 1 0 12zm0-16a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0V3a1 1 0 0 1 1-1zm0 18a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0v-1a1 1 0 0 1 1-1zM3 11h1a1 1 0 1 1 0 2H3a1 1 0 1 1 0-2zm17 0h1a1 1 0 1 1 0 2h-1a1 1 0 1 1 0-2zM5.64 5.64a1 1 0 0 1 1.41 0l.71.7a1 1 0 0 1-1.42 1.42l-.7-.71a1 1 0 0 1 0-1.41zm11.31 11.31a1 1 0 0 1 1.41 0l.71.71a1 1 0 0 1-1.42 1.41l-.7-.7a1 1 0 0 1 0-1.42zm1.41-11.31a1 1 0 0 1 0 1.41l-.7.71a1 1 0 1 1-1.42-1.42l.71-.7a1 1 0 0 1 1.41 0zM7.05 16.95a1 1 0 0 1 0 1.41l-.7.71a1 1 0 1 1-1.42-1.41l.71-.71a1 1 0 0 1 1.41 0z"/></svg>
+        </button>
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer">
+    <div class="mobile-drawer-panel">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span class="nav-brand"><span class="brand-dot"></span>Aashrith Sai</span>
+        <button type="button" class="icon-btn" id="mobileCloseBtn" aria-label="Close menu">✕</button>
+      </div>
+      <ul class="mobile-drawer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="projects.html">All Projects</a></li>
+        <li><a href="index.html#experience">Experience</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <main>
+    <section class="hero" style="padding-bottom:2.25rem">
+      <div class="container">
+        <div class="hero-top">
+          <span class="eyebrow">GitHub and Project Archive · @ay2415</span>
+          <h1 class="hero-title" style="font-size:clamp(2.1rem,4.5vw,3.1rem)">All Projects</h1>
+          <p class="hero-lead" style="margin-bottom:1.5rem">
+            Everything across AI and Machine Learning, Software Engineering (SDE), Data Analytics, and Edge Computer Vision, written in plain language so you can quickly see what each project does.
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:0.75rem">
+            <a href="index.html" class="btn btn-outline btn-sm">← Back to Home</a>
+            <button type="button" class="btn btn-primary btn-sm" id="syncGithubBtn">Refresh from GitHub</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:1rem">
+      <div class="container">
+        <div class="filter-bar">
+          <div class="filter-pills" id="rolePills">
+            <button type="button" class="filter-pill active" data-role-filter="All">All</button>
+            <button type="button" class="filter-pill" data-role-filter="AI &amp; ML">AI and ML</button>
+            <button type="button" class="filter-pill" data-role-filter="SDE">Software (SDE)</button>
+            <button type="button" class="filter-pill" data-role-filter="Data &amp; Analytics">Data Analytics</button>
+            <button type="button" class="filter-pill" data-role-filter="Embedded &amp; Edge">Edge AI</button>
+          </div>
+
+          <input type="search" id="catalogSearch" class="search-input" placeholder="Search projects or tools..." aria-label="Search projects">
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;margin-bottom:1.75rem;font-size:0.88rem;color:var(--muted)">
+          <span id="catalogCount"></span>
+          <label style="display:inline-flex;align-items:center;gap:0.45rem;cursor:pointer">
+            <input type="checkbox" id="toggleSmallProjects">
+            <span>Include early practice exercises</span>
+          </label>
+        </div>
+
+        <div class="featured-grid" id="catalogGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 Aashrith Sai Yamsani</span>
+      <span>Limerick, Ireland</span>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-label="Project walkthrough">
+    <div class="modal-card" id="projectModalBody"></div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/data/github-data.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
