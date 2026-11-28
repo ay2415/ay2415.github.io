@@ -342,8 +342,6 @@
 
     if (user?.avatar_url) {
       state.data.avatar_url = user.avatar_url;
-      const av = document.getElementById('ghAvatar');
-      if (av) av.src = user.avatar_url;
     }
     if (merged.length) state.data.repos = merged;
 
