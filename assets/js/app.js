@@ -382,9 +382,9 @@
     const providers = [
       {
         url: alreadyCounted
-          ? 'https://api.counterapi.dev/v1/ay2415portfolio/visits'
-          : 'https://api.counterapi.dev/v1/ay2415portfolio/visits/up',
-        extract: d => Number(d?.count)
+          ? 'https://abacus.jasoncameron.dev/get/ay2415.github.io/visits'
+          : 'https://abacus.jasoncameron.dev/hit/ay2415.github.io/visits',
+        extract: d => Number(d?.value)
       },
       {
         url: alreadyCounted
@@ -396,7 +396,10 @@
 
     for (const provider of providers) {
       try {
-        const res = await fetch(provider.url);
+        const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        const timer = ctrl ? setTimeout(() => ctrl.abort(), 5000) : null;
+        const res = await fetch(provider.url, ctrl ? { signal: ctrl.signal } : undefined);
+        if (timer) clearTimeout(timer);
         if (!res.ok) continue;
         const data = await res.json();
         const count = provider.extract(data);
