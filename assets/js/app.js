@@ -369,12 +369,61 @@
     });
   }
 
+  async function initVisitorCounter() {
+    const labelEl = document.getElementById('visitorCountText');
+    if (!labelEl) return;
+
+    const SESSION_KEY = 'ay2415_visit_counted';
+    const STORAGE_KEY = 'ay2415_last_visitor_count';
+    const alreadyCounted = sessionStorage.getItem(SESSION_KEY) === '1';
+
+    const formatVisitors = n => `${n.toLocaleString()} ${n === 1 ? 'visitor' : 'visitors'}`;
+
+    const providers = [
+      {
+        url: alreadyCounted
+          ? 'https://api.counterapi.dev/v1/ay2415portfolio/visits'
+          : 'https://api.counterapi.dev/v1/ay2415portfolio/visits/up',
+        extract: d => Number(d?.count)
+      },
+      {
+        url: alreadyCounted
+          ? 'https://countapi.mileshilliard.com/api/v1/get/ay2415_portfolio_visits'
+          : 'https://countapi.mileshilliard.com/api/v1/hit/ay2415_portfolio_visits',
+        extract: d => Number(d?.value)
+      }
+    ];
+
+    for (const provider of providers) {
+      try {
+        const res = await fetch(provider.url);
+        if (!res.ok) continue;
+        const data = await res.json();
+        const count = provider.extract(data);
+        if (Number.isFinite(count) && count >= 0) {
+          sessionStorage.setItem(SESSION_KEY, '1');
+          localStorage.setItem(STORAGE_KEY, String(count));
+          labelEl.textContent = formatVisitors(count);
+          return;
+        }
+      } catch (_) {}
+    }
+
+    const cached = Number(localStorage.getItem(STORAGE_KEY));
+    if (Number.isFinite(cached) && cached > 0) {
+      labelEl.textContent = formatVisitors(cached);
+    } else {
+      labelEl.textContent = 'Live portfolio';
+    }
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     initTheme();
     initChrome();
     renderFeatured();
     renderCatalog();
     initContact();
+    initVisitorCounter();
 
     document.querySelectorAll('#featuredRolePills .filter-pill').forEach(btn => {
       btn.addEventListener('click', () => {
