@@ -373,23 +373,16 @@
     const labelEl = document.getElementById('visitorCountText');
     if (!labelEl) return;
 
-    const SESSION_KEY = 'ay2415_visit_counted';
     const STORAGE_KEY = 'ay2415_last_visitor_count';
-    const alreadyCounted = sessionStorage.getItem(SESSION_KEY) === '1';
-
     const formatVisitors = n => `${n.toLocaleString()} ${n === 1 ? 'visitor' : 'visitors'}`;
 
     const providers = [
       {
-        url: alreadyCounted
-          ? 'https://abacus.jasoncameron.dev/get/ay2415.github.io/visits'
-          : 'https://abacus.jasoncameron.dev/hit/ay2415.github.io/visits',
+        url: 'https://abacus.jasoncameron.dev/hit/ay2415.github.io/visits',
         extract: d => Number(d?.value)
       },
       {
-        url: alreadyCounted
-          ? 'https://countapi.mileshilliard.com/api/v1/get/ay2415_portfolio_visits'
-          : 'https://countapi.mileshilliard.com/api/v1/hit/ay2415_portfolio_visits',
+        url: 'https://countapi.mileshilliard.com/api/v1/hit/ay2415_portfolio_visits',
         extract: d => Number(d?.value)
       }
     ];
@@ -398,13 +391,14 @@
       try {
         const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
         const timer = ctrl ? setTimeout(() => ctrl.abort(), 5000) : null;
-        const res = await fetch(provider.url, ctrl ? { signal: ctrl.signal } : undefined);
+        const fetchOpts = { cache: 'no-store' };
+        if (ctrl) fetchOpts.signal = ctrl.signal;
+        const res = await fetch(provider.url, fetchOpts);
         if (timer) clearTimeout(timer);
         if (!res.ok) continue;
         const data = await res.json();
         const count = provider.extract(data);
         if (Number.isFinite(count) && count >= 0) {
-          sessionStorage.setItem(SESSION_KEY, '1');
           localStorage.setItem(STORAGE_KEY, String(count));
           labelEl.textContent = formatVisitors(count);
           return;
