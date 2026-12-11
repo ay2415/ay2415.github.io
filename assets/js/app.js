@@ -374,7 +374,7 @@
     if (!labelEl) return;
 
     const STORAGE_KEY = 'ay2415_last_visitor_count';
-    const formatVisitors = n => `${n.toLocaleString()} ${n === 1 ? 'visitor' : 'visitors'}`;
+    const formatVisitors = n => n.toLocaleString();
 
     const providers = [
       {
@@ -410,7 +410,7 @@
     if (Number.isFinite(cached) && cached > 0) {
       labelEl.textContent = formatVisitors(cached);
     } else {
-      labelEl.textContent = 'Live portfolio';
+      labelEl.textContent = '...';
     }
   }
 
