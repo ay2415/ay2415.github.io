@@ -1,20 +1,40 @@
-// Verified GitHub + Master Resume dataset for Aashrith Sai Yamsani
+// Verified GitHub, AICost, Master Resume, and Credential dataset
 window.PORTFOLIO_DATA = {
   "username": "ay2415",
   "name": "Aashrith Sai Yamsani",
   "avatar_url": "https://avatars.githubusercontent.com/u/129343778?v=4",
   "html_url": "https://github.com/ay2415",
   "public_repos": 31,
-  "created_at": "2023-03-30T00:14:10Z",
-  "updated_at": "2026-11-20T22:48:48Z",
+  "hidden_repos": [
+    "au-final",
+    "ay2415",
+    "calculator",
+    "countdown-timer",
+    "dairy-operations",
+    "ecommerce-fnb",
+    "ehub-",
+    "ehubrr",
+    "gesture-recognition",
+    "login",
+    "mlrit-e-canteen",
+    "oibsip",
+    "python-",
+    "qrcode-generator-using-python",
+    "temperature-converter",
+    "text-to-speech-converter-using-python",
+    "tgproperty",
+    "url-shortener",
+    "zysec",
+    "zysec-ai"
+  ],
   "language_totals": {
-    "Python": 995399,
+    "Python": 987087,
     "Bicep": 8574,
     "Dockerfile": 3467,
     "Makefile": 1307,
-    "JavaScript": 689990,
-    "HTML": 1439912,
-    "CSS": 566887,
+    "JavaScript": 461812,
+    "HTML": 112120,
+    "CSS": 11760,
     "Jupyter Notebook": 3591878,
     "Dart": 16318,
     "CMake": 8744,
@@ -23,12 +43,187 @@ window.PORTFOLIO_DATA = {
     "C": 691,
     "Kotlin": 128,
     "Objective-C": 38,
-    "SCSS": 194192,
-    "PHP": 3219,
-    "Batchfile": 87,
-    "PureBasic": 14696
+    "SCSS": 21335,
+    "Batchfile": 87
   },
   "repos": [
+    {
+      "languages": {},
+      "total_bytes": 0,
+      "stars": 0,
+      "forks": 0,
+      "html_url": null,
+      "homepage": null,
+      "problem": "Teams adopting multiple LLM providers lack visibility into token spend, request failures, sensitive data exposure in logs, and whether cheaper models actually preserve output quality.",
+      "solution": "Built a Python and SQLite platform ingesting CSV and JSONL AI usage logs with automated PII and API key redaction, central spending and failure analytics, Ollama local LLM benchmarking, and evidence based model recommendations.",
+      "highlights": [
+        "Built an AI usage monitoring pipeline ingesting structured CSV and JSONL usage records across model, provider, workload, token consumption, latency, and cost.",
+        "Developed a centralised analytics engine tracking AI usage, spending patterns, model performance, and request failures across providers and workloads.",
+        "Implemented privacy conscious processing with automatic detection and redaction of email addresses, phone numbers, and API keys before storage.",
+        "Integrated locally hosted LLMs via Ollama to run and compare models using consistent prompts and evaluation datasets.",
+        "Built persistent benchmark tracking in SQLite retaining experiment configurations, predictions, evaluation results, and prompt/dataset versions.",
+        "Prioritises output quality thresholds before cost and performance trade offs, backed by Pytest automated tests across ingestion, redaction, analytics, and benchmarking."
+      ],
+      "metrics": [
+        "CSV & JSONL ingestion",
+        "PII & key redaction",
+        "Ollama benchmarking",
+        "SQLite + Pytest suite"
+      ],
+      "name": "aicost",
+      "title": "AICost: AI Cost Intelligence and Governance Platform",
+      "role": "AI & ML",
+      "roles": [
+        "AI & ML",
+        "SDE",
+        "Data & Analytics"
+      ],
+      "featured": true,
+      "badge": "AI Governance & FinOps",
+      "summary": "Designed and developed an AI cost intelligence platform to help organisations monitor AI consumption, analyse operational costs, evaluate LLM performance, and identify cost efficient models while maintaining output quality.",
+      "tags": [
+        "Python",
+        "SQLite",
+        "Ollama",
+        "REST APIs",
+        "Pytest",
+        "Git"
+      ],
+      "language": "Python",
+      "pushed_at": "2026-12-10T00:00:00Z"
+    },
+    {
+      "languages": {},
+      "total_bytes": 0,
+      "stars": 0,
+      "forks": 0,
+      "html_url": null,
+      "homepage": null,
+      "problem": "Retention teams lacked clear visibility into which customer segments were most likely to cancel and why.",
+      "solution": "Wrote SQL queries and Python Pandas analysis over 50,000+ customer records, then built a Power BI dashboard with dynamic filters to isolate high risk customer groups.",
+      "highlights": [
+        "Analysed over 50,000 customer records to isolate contract type, charge tier, and tenure churn drivers.",
+        "Built dynamic Power BI dashboard filters allowing stakeholders to segment high risk groups easily.",
+        "Summarised clear findings and practical retention recommendations for business stakeholders."
+      ],
+      "metrics": [
+        "50,000+ records",
+        "SQL + Pandas EDA",
+        "Power BI filters",
+        "Retention insights"
+      ],
+      "name": "customer-churn-intelligence",
+      "title": "Customer Churn Intelligence Dashboard",
+      "role": "Data & Analytics",
+      "roles": [
+        "Data & Analytics"
+      ],
+      "featured": true,
+      "badge": "Data Analyst \u00b7 50,000+ Records",
+      "summary": "Exploratory data analysis across more than 50,000 customer records using SQL, Python, and Power BI to uncover churn drivers such as contract type, monthly charges, and tenure for retention teams.",
+      "tags": [
+        "SQL",
+        "Python",
+        "Pandas",
+        "Power BI",
+        "Data Analysis"
+      ],
+      "language": "SQL & Power BI",
+      "pushed_at": "2026-04-01T00:00:00Z"
+    },
+    {
+      "languages": {},
+      "total_bytes": 0,
+      "stars": 0,
+      "forks": 0,
+      "html_url": null,
+      "homepage": null,
+      "problem": "",
+      "solution": "",
+      "highlights": [],
+      "metrics": [],
+      "name": "retail-sales-customer-insights",
+      "title": "Retail Sales and Customer Insights Platform",
+      "role": "Data & Analytics",
+      "roles": [
+        "Data & Analytics"
+      ],
+      "featured": false,
+      "badge": "Data Analyst \u00b7 Power BI",
+      "summary": "Analysed sales data in SQL and Python to measure repeat customer revenue share, cleaned transaction logs, segmented buyers into three behavioural groups, and built a regional Power BI sales dashboard.",
+      "tags": [
+        "SQL",
+        "Python",
+        "Pandas",
+        "Power BI"
+      ],
+      "language": "SQL & Power BI",
+      "pushed_at": "2026-03-15T00:00:00Z"
+    },
+    {
+      "languages": {},
+      "total_bytes": 0,
+      "stars": 0,
+      "forks": 0,
+      "html_url": null,
+      "homepage": null,
+      "problem": "",
+      "solution": "",
+      "highlights": [],
+      "metrics": [],
+      "name": "edgeai-orchestrator",
+      "title": "EdgeAI Orchestrator: Model Deployment Platform",
+      "role": "SDE",
+      "roles": [
+        "SDE",
+        "AI & ML"
+      ],
+      "featured": false,
+      "badge": "MLOps & Serving",
+      "summary": "A Dockerized FastAPI model serving platform with versioning, health checks, and async WebSocket inference, benchmarking latency, memory, and CPU load across ONNX Runtime and Ollama.",
+      "tags": [
+        "Python",
+        "FastAPI",
+        "Docker",
+        "ONNX Runtime",
+        "Ollama",
+        "Linux"
+      ],
+      "language": "Python",
+      "pushed_at": "2026-06-01T00:00:00Z"
+    },
+    {
+      "languages": {},
+      "total_bytes": 0,
+      "stars": 0,
+      "forks": 0,
+      "html_url": null,
+      "homepage": null,
+      "problem": "",
+      "solution": "",
+      "highlights": [],
+      "metrics": [],
+      "name": "end-to-end-mlops-pipeline",
+      "title": "Automated MLOps Training and Serving Pipeline",
+      "role": "AI & ML",
+      "roles": [
+        "AI & ML",
+        "SDE"
+      ],
+      "featured": false,
+      "badge": "MLflow \u00b7 DVC \u00b7 CI/CD",
+      "summary": "Automated machine learning lifecycle combining data validation, MLflow experiment tracking, DVC dataset versioning, automated retraining, and Dockerized FastAPI serving via GitHub Actions.",
+      "tags": [
+        "Python",
+        "MLflow",
+        "DVC",
+        "Docker",
+        "FastAPI",
+        "GitHub Actions"
+      ],
+      "language": "Python",
+      "pushed_at": "2026-05-01T00:00:00Z"
+    },
     {
       "name": "sentinel-aml",
       "title": "SentinelAML: Financial Crime Alert Assistant",
@@ -48,6 +243,7 @@ window.PORTFOLIO_DATA = {
         "Searches compliance policy documents with pgvector and BM25 hybrid retrieval.",
         "Verifies every numeric claim deterministically before human analyst approval."
       ],
+      "metrics": [],
       "tags": [
         "Python",
         "XGBoost",
@@ -82,15 +278,21 @@ window.PORTFOLIO_DATA = {
         "AI & ML"
       ],
       "featured": true,
-      "badge": "1 \u2605 on GitHub \u00b7 Real Time GenAI",
+      "badge": "Real Time GenAI \u00b7 WebSockets",
       "summary": "A Google Meet assistant that captures live call audio via a Chrome extension, transcribes over WebSockets in under five seconds, extracts summaries and action items, and lets users search past meetings in ChromaDB.",
       "problem": "Teams lose track of decisions across back to back video calls and waste time searching through old recordings.",
-      "solution": "Built a Chrome extension streaming tab audio to an asynchronous FastAPI WebSocket backend with Deepgram transcription, OpenAI and Ollama summarization, SQLite session logs, and ChromaDB vector search.",
+      "solution": "Built a Chrome extension streaming tab audio to an asynchronous FastAPI WebSocket backend with Deepgram transcription, OpenAI and Ollama summarisation, SQLite session logs, and ChromaDB vector search.",
       "highlights": [
         "Engineered concurrent WebSocket audio streaming keeping processing under five seconds across active users.",
         "Built a ChromaDB retrieval pipeline using Sentence Transformers so users can ask questions over past meetings.",
         "Automated rolling meeting summaries, minutes of meeting, topic detection, and action item extraction.",
         "Structured cleanly into ingestion, embedding, retrieval, and generation modules with a Streamlit UI."
+      ],
+      "metrics": [
+        "Under 5s latency",
+        "Chrome Web Audio API",
+        "ChromaDB RAG search",
+        "Concurrent WebSockets"
       ],
       "tags": [
         "Python",
@@ -135,6 +337,12 @@ window.PORTFOLIO_DATA = {
         "Blended 80% neural network confidence with 20% OpenCV colour metrics into A, B, C, and R grades.",
         "Discovered with perceptual hashing that 34.7% to 61.8% of public training images were near duplicates, then rebuilt grouped splits for honest evaluation.",
         "Added YOLOv8 tray detection for batch grading and a dispatch vs delivery inspection hold when quality drops."
+      ],
+      "metrics": [
+        "48,817 training images",
+        "96.8% product accuracy",
+        "98.3% freshness accuracy",
+        "17 FastAPI routers"
       ],
       "tags": [
         "Python",
@@ -182,6 +390,12 @@ window.PORTFOLIO_DATA = {
         "Built feature importance charts so non technical stakeholders can follow what drives each prediction.",
         "Created a custom transaction risk simulator backed by twelve behavioural test functions."
       ],
+      "metrics": [
+        "6.3M transactions",
+        "K Means profiling",
+        "12 behavioural tests",
+        "Live risk simulator"
+      ],
       "tags": [
         "Python",
         "Pandas",
@@ -220,6 +434,7 @@ window.PORTFOLIO_DATA = {
       "problem": "",
       "solution": "",
       "highlights": [],
+      "metrics": [],
       "tags": [
         "Python",
         "FastAPI",
@@ -249,11 +464,12 @@ window.PORTFOLIO_DATA = {
         "AI & ML"
       ],
       "featured": false,
-      "badge": "",
+      "badge": "Full Stack & CV",
       "summary": "Containerized farm to buyer platform pairing a Python and YOLOv8 produce inspection pipeline with a JavaScript frontend and Docker Compose setup.",
       "problem": "",
       "solution": "",
       "highlights": [],
+      "metrics": [],
       "tags": [
         "Python",
         "JavaScript",
@@ -297,6 +513,12 @@ window.PORTFOLIO_DATA = {
         "Connected SageMaker, Lambda, API Gateway, S3, DynamoDB, EC2, and CloudWatch with a CI/CD release pipeline.",
         "Built a Streamlit dashboard showing live ticket predictions and feature importance explanations."
       ],
+      "metrics": [
+        "~83% urgency accuracy",
+        "Under 5s decision time",
+        "7 AWS services",
+        "30,000 ticket corpus"
+      ],
       "tags": [
         "Python",
         "DistilBERT",
@@ -338,6 +560,12 @@ window.PORTFOLIO_DATA = {
         "Added confidence threshold filtering before audio output to cut false positive spoken alerts.",
         "Balanced detection accuracy against real time throughput for embedded hardware constraints."
       ],
+      "metrics": [
+        "2023 Patent Filing",
+        "10 to 20 FPS offline",
+        "Zero cloud required",
+        "Raspberry Pi"
+      ],
       "tags": [
         "Python",
         "YOLOv9",
@@ -367,11 +595,12 @@ window.PORTFOLIO_DATA = {
         "AI & ML"
       ],
       "featured": false,
-      "badge": "",
+      "badge": "University of Limerick",
       "summary": "University of Limerick graduate notebooks covering neural networks from scratch, regularization, Keras CNNs, MobileNet, weight pruning, and quantization.",
       "problem": "",
       "solution": "",
       "highlights": [],
+      "metrics": [],
       "tags": [
         "Jupyter Notebook",
         "Python",
@@ -406,6 +635,7 @@ window.PORTFOLIO_DATA = {
       "problem": "",
       "solution": "",
       "highlights": [],
+      "metrics": [],
       "tags": [
         "Python",
         "FastAPI",
@@ -445,6 +675,7 @@ window.PORTFOLIO_DATA = {
         "Removed duplicate detections with Non Maximum Suppression and confidence filtering.",
         "Benchmarked accuracy across bright, dim, and backlit rooms with structured CSV logs."
       ],
+      "metrics": [],
       "tags": [
         "Python",
         "OpenCV",
@@ -474,11 +705,12 @@ window.PORTFOLIO_DATA = {
         "AI & ML"
       ],
       "featured": false,
-      "badge": "",
+      "badge": "Automation",
       "summary": "Webcam and CCTV face recognition tool that records entry and exit timestamps, calculates duration, and exports clean attendance logs to Excel.",
       "problem": "",
       "solution": "",
       "highlights": [],
+      "metrics": [],
       "tags": [
         "Python",
         "OpenCV",
@@ -506,11 +738,12 @@ window.PORTFOLIO_DATA = {
         "SDE"
       ],
       "featured": false,
-      "badge": "",
+      "badge": "Security Engineering",
       "summary": "Security engineering challenge patching banking vulnerabilities including weak MD5 hashing, timing attacks, transfer race conditions, and missing authorization checks.",
       "problem": "",
       "solution": "",
       "highlights": [],
+      "metrics": [],
       "tags": [
         "Python",
         "Security",
@@ -531,69 +764,6 @@ window.PORTFOLIO_DATA = {
       "pushed_at": "2025-10-16T14:54:30Z"
     },
     {
-      "name": "Ecommerce-FnB",
-      "title": "Food and Beverage Storefront",
-      "role": "SDE",
-      "roles": [
-        "SDE"
-      ],
-      "featured": false,
-      "badge": "",
-      "summary": "Interactive Food and Beverage storefront built with JavaScript, HTML, and CSS.",
-      "problem": "",
-      "solution": "",
-      "highlights": [],
-      "tags": [
-        "JavaScript",
-        "HTML",
-        "CSS"
-      ],
-      "language": "JavaScript",
-      "languages": {
-        "JavaScript": 56689,
-        "CSS": 5983,
-        "HTML": 1834
-      },
-      "total_bytes": 64506,
-      "stars": 0,
-      "forks": 0,
-      "html_url": "https://github.com/ay2415/Ecommerce-FnB",
-      "homepage": null,
-      "created_at": "2025-04-16T03:01:40Z",
-      "updated_at": "2025-04-16T03:03:45Z",
-      "pushed_at": "2025-04-16T03:03:41Z"
-    },
-    {
-      "name": "Python-",
-      "title": "Python Problem Solving",
-      "role": "SDE",
-      "roles": [
-        "SDE",
-        "Data & Analytics"
-      ],
-      "featured": false,
-      "badge": "",
-      "summary": "Collection of Python coding exercises and scripts.",
-      "problem": "",
-      "solution": "",
-      "highlights": [],
-      "tags": [
-        "Python"
-      ],
-      "language": "Python",
-      "languages": {
-        "Python": 5821
-      },
-      "total_bytes": 5821,
-      "stars": 0,
-      "forks": 0,
-      "html_url": "https://github.com/ay2415/Python-",
-      "homepage": null,
-      "created_at": "2023-09-24T12:58:27Z",
-      "updated_at": "2025-03-15T13:13:12Z",
-      "pushed_at": "2023-09-24T13:22:02Z"
-    },
-    {
       "name": "voice_calculator-main",
       "title": "Voice Calculator (Flutter Mobile App)",
       "role": "SDE",
@@ -601,11 +771,12 @@ window.PORTFOLIO_DATA = {
         "SDE"
       ],
       "featured": false,
-      "badge": "",
+      "badge": "Mobile App",
       "summary": "Cross platform Flutter mobile app supporting spoken math expressions and button input with light and dark themes.",
       "problem": "",
       "solution": "",
       "highlights": [],
+      "metrics": [],
       "tags": [
         "Dart",
         "Flutter",
@@ -633,202 +804,6 @@ window.PORTFOLIO_DATA = {
       "pushed_at": "2024-08-06T13:16:46Z"
     },
     {
-      "name": "EHUB-",
-      "title": "eHub Marketplace Portal",
-      "role": "SDE",
-      "roles": [
-        "SDE"
-      ],
-      "featured": false,
-      "badge": "",
-      "summary": "Multi page web marketplace interface built with HTML, SCSS, JavaScript, and PHP.",
-      "problem": "",
-      "solution": "",
-      "highlights": [],
-      "tags": [
-        "HTML",
-        "SCSS",
-        "JavaScript",
-        "PHP"
-      ],
-      "language": "HTML",
-      "languages": {
-        "HTML": 865064,
-        "CSS": 253656,
-        "SCSS": 172857,
-        "JavaScript": 17367,
-        "PHP": 1919
-      },
-      "total_bytes": 1310863,
-      "stars": 0,
-      "forks": 0,
-      "html_url": "https://github.com/ay2415/EHUB-",
-      "homepage": null,
-      "created_at": "2023-11-19T06:48:54Z",
-      "updated_at": "2024-08-06T13:06:49Z",
-      "pushed_at": "2024-03-05T15:15:50Z"
-    },
-    {
-      "name": "ehubrr",
-      "title": "eHub React Web Frontend",
-      "role": "SDE",
-      "roles": [
-        "SDE"
-      ],
-      "featured": false,
-      "badge": "",
-      "summary": "React web interface built during undergraduate software engineering projects.",
-      "problem": "",
-      "solution": "",
-      "highlights": [],
-      "tags": [
-        "React",
-        "JavaScript",
-        "CSS"
-      ],
-      "language": "CSS",
-      "languages": {
-        "CSS": 238058,
-        "JavaScript": 135969,
-        "HTML": 3639
-      },
-      "total_bytes": 377666,
-      "stars": 0,
-      "forks": 0,
-      "html_url": "https://github.com/ay2415/ehubrr",
-      "homepage": null,
-      "created_at": "2024-03-05T15:14:23Z",
-      "updated_at": "2024-08-06T13:05:51Z",
-      "pushed_at": "2024-03-22T08:50:57Z"
-    },
-    {
-      "name": "URL-Shortener",
-      "title": "Python URL Shortener",
-      "role": "SDE",
-      "roles": [
-        "SDE"
-      ],
-      "featured": false,
-      "badge": "",
-      "summary": "Compact Python script for generating shortened URLs.",
-      "problem": "",
-      "solution": "",
-      "highlights": [],
-      "tags": [
-        "Python"
-      ],
-      "language": "Python",
-      "languages": {
-        "Python": 160
-      },
-      "total_bytes": 160,
-      "stars": 0,
-      "forks": 0,
-      "html_url": "https://github.com/ay2415/URL-Shortener",
-      "homepage": null,
-      "created_at": "2024-04-26T01:32:53Z",
-      "updated_at": "2024-04-26T01:33:17Z",
-      "pushed_at": "2024-04-26T01:33:14Z"
-    },
-    {
-      "name": "Text-To-Speech-Converter-using-Python",
-      "title": "Python Text to Speech Utility",
-      "role": "SDE",
-      "roles": [
-        "SDE"
-      ],
-      "featured": false,
-      "badge": "",
-      "summary": "Simple offline Python tool converting text input to spoken audio.",
-      "problem": "",
-      "solution": "",
-      "highlights": [],
-      "tags": [
-        "Python",
-        "Audio"
-      ],
-      "language": "Python",
-      "languages": {
-        "Python": 184
-      },
-      "total_bytes": 184,
-      "stars": 0,
-      "forks": 0,
-      "html_url": "https://github.com/ay2415/Text-To-Speech-Converter-using-Python",
-      "homepage": null,
-      "created_at": "2024-04-24T14:43:25Z",
-      "updated_at": "2024-04-24T14:46:50Z",
-      "pushed_at": "2024-04-24T14:45:00Z"
-    },
-    {
-      "name": "Countdown-Timer",
-      "title": "Countdown Timer",
-      "role": "SDE",
-      "roles": [
-        "SDE"
-      ],
-      "featured": false,
-      "badge": "",
-      "summary": "Simple browser countdown timer built with vanilla JavaScript.",
-      "problem": "",
-      "solution": "",
-      "highlights": [],
-      "tags": [
-        "HTML",
-        "CSS",
-        "JavaScript"
-      ],
-      "language": "HTML",
-      "languages": {
-        "HTML": 1216,
-        "CSS": 999,
-        "JavaScript": 555
-      },
-      "total_bytes": 2770,
-      "stars": 0,
-      "forks": 0,
-      "html_url": "https://github.com/ay2415/Countdown-Timer",
-      "homepage": null,
-      "created_at": "2024-04-23T13:45:50Z",
-      "updated_at": "2024-04-23T13:46:58Z",
-      "pushed_at": "2024-04-23T13:46:55Z"
-    },
-    {
-      "name": "AU-FINAL",
-      "title": "AU Web Application",
-      "role": "SDE",
-      "roles": [
-        "SDE"
-      ],
-      "featured": false,
-      "badge": "",
-      "summary": "Multi page web application with responsive layouts and PHP backend handling.",
-      "problem": "",
-      "solution": "",
-      "highlights": [],
-      "tags": [
-        "HTML",
-        "CSS",
-        "JavaScript",
-        "PHP"
-      ],
-      "language": "HTML",
-      "languages": {
-        "HTML": 436937,
-        "CSS": 51862,
-        "JavaScript": 16426,
-        "PHP": 1300
-      },
-      "total_bytes": 506525,
-      "stars": 0,
-      "forks": 0,
-      "html_url": "https://github.com/ay2415/AU-FINAL",
-      "homepage": null,
-      "created_at": "2024-03-07T05:23:18Z",
-      "updated_at": "2024-03-07T08:16:30Z",
-      "pushed_at": "2024-03-09T14:28:46Z"
-    },
-    {
       "name": "SIS",
       "title": "Student Information System (SIS)",
       "role": "SDE",
@@ -836,11 +811,12 @@ window.PORTFOLIO_DATA = {
         "SDE"
       ],
       "featured": false,
-      "badge": "",
+      "badge": "Web App",
       "summary": "Web based Student Information System built with JavaScript, SCSS, and HTML, deployed live on Vercel.",
       "problem": "",
       "solution": "",
       "highlights": [],
+      "metrics": [],
       "tags": [
         "JavaScript",
         "SCSS",
@@ -863,427 +839,98 @@ window.PORTFOLIO_DATA = {
       "created_at": "2024-01-28T13:32:26Z",
       "updated_at": "2024-01-30T16:55:54Z",
       "pushed_at": "2024-02-08T06:05:12Z"
+    }
+  ],
+  "credentials": [
+    {
+      "id": "mace-ireland",
+      "category": "Experience",
+      "title": "Sales Analyst, Mace Ireland",
+      "issuer": "Mace Ireland \u00b7 Nov 2025 to Present",
+      "description": "Analysing daily sales, profit margins, stock discrepancies, and building custom reporting dashboards for store reordering and pricing.",
+      "file": null,
+      "status": "Current Role"
     },
     {
-      "name": "Gesture-Recognition",
-      "title": "Hand Gesture Recognition Experiment",
-      "role": "Embedded & Edge",
-      "roles": [
-        "Embedded & Edge",
-        "AI & ML"
-      ],
-      "featured": false,
-      "badge": "",
-      "summary": "Computer vision experiment recognizing hand gestures using Python scripts.",
-      "problem": "",
-      "solution": "",
-      "highlights": [],
-      "tags": [
-        "Python",
-        "Computer Vision"
-      ],
-      "language": "PureBasic",
-      "languages": {
-        "PureBasic": 14696,
-        "Python": 1884
-      },
-      "total_bytes": 16580,
-      "stars": 0,
-      "forks": 0,
-      "html_url": "https://github.com/ay2415/Gesture-Recognition",
-      "homepage": null,
-      "created_at": "2024-01-26T20:17:03Z",
-      "updated_at": "2024-01-26T20:20:18Z",
-      "pushed_at": "2024-01-26T20:20:14Z"
+      "id": "kodebloom-internship",
+      "category": "Experience",
+      "title": "Full Stack Developer Intern Certificate",
+      "issuer": "KodeBloom Technology and Services Pvt. Ltd. \u00b7 Feb 2025 to Jul 2025",
+      "description": "Internship completion certificate verifying REST API, MongoDB, authentication, Figma UI, and agile sprint delivery on internal CRM tools.",
+      "file": null,
+      "status": "Certificate ready to attach"
     },
     {
-      "name": "QRCODE-Generator-Using-Python",
-      "title": "Python QR Code Generator",
-      "role": "SDE",
-      "roles": [
-        "SDE"
-      ],
-      "featured": false,
-      "badge": "",
-      "summary": "Lightweight Python script for creating scannable QR codes.",
-      "problem": "",
-      "solution": "",
-      "highlights": [],
-      "tags": [
-        "Python"
-      ],
-      "language": "Python",
-      "languages": {
-        "Python": 263
-      },
-      "total_bytes": 263,
-      "stars": 0,
-      "forks": 0,
-      "html_url": "https://github.com/ay2415/QRCODE-Generator-Using-Python",
-      "homepage": null,
-      "created_at": "2024-01-26T19:40:21Z",
-      "updated_at": "2024-01-26T19:42:01Z",
-      "pushed_at": "2024-01-26T19:41:08Z"
+      "id": "inlustro-internship",
+      "category": "Experience",
+      "title": "InLustro Internship Certificate and Recommendation Letter",
+      "issuer": "InLustro Learning Pvt. Ltd. \u00b7 Sept 2023 to Mar 2024",
+      "description": "Completion certificate and recommendation letter signed by Abhishek Mehta (Co founder and COO) for front end engineering on the eHub marketplace.",
+      "file": null,
+      "status": "Letter & certificate ready to attach"
     },
     {
-      "name": "OIBSIP",
-      "title": "Web Development Practice Tasks",
-      "role": "SDE",
-      "roles": [
-        "SDE"
-      ],
-      "featured": false,
-      "badge": "",
-      "summary": "Frontend web exercises completed for Oasis Infobyte.",
-      "problem": "",
-      "solution": "",
-      "highlights": [],
-      "tags": [
-        "HTML",
-        "CSS"
-      ],
-      "language": "HTML",
-      "languages": {
-        "HTML": 9471
-      },
-      "total_bytes": 9471,
-      "stars": 0,
-      "forks": 0,
-      "html_url": "https://github.com/ay2415/OIBSIP",
-      "homepage": null,
-      "created_at": "2023-08-24T06:22:40Z",
-      "updated_at": "2023-08-24T06:26:21Z",
-      "pushed_at": "2024-01-28T05:46:33Z"
+      "id": "audible-sight-patent",
+      "category": "Patent",
+      "title": "Audible Sight Patent Filing (2023)",
+      "issuer": "Co inventor (four co inventors) \u00b7 Edge AI Wearable",
+      "description": "Patent filing covering the offline camera capture, YOLOv9 detection, confidence filtering, and spoken audio feedback pipeline for visually impaired users.",
+      "file": null,
+      "status": "Patent record ready to attach"
     },
     {
-      "name": "MLRIT-E-CANTEEN",
-      "title": "MLRIT Canteen Web App",
-      "role": "SDE",
-      "roles": [
-        "SDE"
-      ],
-      "featured": false,
-      "badge": "",
-      "summary": "Campus food ordering web interface built for MLR Institute of Technology.",
-      "problem": "",
-      "solution": "",
-      "highlights": [],
-      "tags": [
-        "HTML",
-        "CSS",
-        "JavaScript"
-      ],
-      "language": "HTML",
-      "languages": {
-        "HTML": 8057,
-        "CSS": 1482,
-        "JavaScript": 526
-      },
-      "total_bytes": 10065,
-      "stars": 0,
-      "forks": 0,
-      "html_url": "https://github.com/ay2415/MLRIT-E-CANTEEN",
-      "homepage": null,
-      "created_at": "2023-08-19T16:02:52Z",
-      "updated_at": "2023-08-19T16:05:15Z",
-      "pushed_at": "2023-08-19T16:05:12Z"
+      "id": "ul-meng",
+      "category": "Education",
+      "title": "M.Eng in Computer Vision and Artificial Intelligence",
+      "issuer": "University of Limerick \u00b7 2025 to 2026 \u00b7 GPA 3.6/4.0",
+      "description": "Master's degree and OrganicLink dissertation completed with the Digital Futures Innovation Lab (CE6013).",
+      "file": null,
+      "status": "Degree & transcript ready to attach"
     },
     {
-      "name": "TEMPERATURE-CONVERTER",
-      "title": "Temperature Converter",
-      "role": "SDE",
-      "roles": [
-        "SDE"
-      ],
-      "featured": false,
-      "badge": "",
-      "summary": "Interactive browser tool to convert temperature units.",
-      "problem": "",
-      "solution": "",
-      "highlights": [],
-      "tags": [
-        "HTML",
-        "CSS",
-        "JavaScript"
-      ],
-      "language": "CSS",
-      "languages": {
-        "CSS": 3087,
-        "HTML": 1574,
-        "JavaScript": 646
-      },
-      "total_bytes": 5307,
-      "stars": 0,
-      "forks": 0,
-      "html_url": "https://github.com/ay2415/TEMPERATURE-CONVERTER",
-      "homepage": null,
-      "created_at": "2023-08-19T15:54:25Z",
-      "updated_at": "2023-08-19T15:56:29Z",
-      "pushed_at": "2023-08-19T15:56:26Z"
+      "id": "mlrit-btech",
+      "category": "Education",
+      "title": "B.Tech in Artificial Intelligence and Machine Learning",
+      "issuer": "MLR Institute of Technology \u00b7 2021 to 2025 \u00b7 CGPA 8.56/10",
+      "description": "First Class Honours degree covering algorithms, databases, machine learning, computer vision, and software engineering.",
+      "file": null,
+      "status": "Degree & transcript ready to attach"
     },
     {
-      "name": "login",
-      "title": "Login Screen Prototype",
-      "role": "SDE",
-      "roles": [
-        "SDE"
-      ],
-      "featured": false,
-      "badge": "",
-      "summary": "Clean HTML and CSS login page layout.",
-      "problem": "",
-      "solution": "",
-      "highlights": [],
-      "tags": [
-        "HTML",
-        "CSS"
-      ],
-      "language": "HTML",
-      "languages": {},
-      "total_bytes": 0,
-      "stars": 0,
-      "forks": 0,
-      "html_url": "https://github.com/ay2415/login",
-      "homepage": null,
-      "created_at": "2023-03-30T16:03:55Z",
-      "updated_at": "2023-04-02T15:53:52Z",
-      "pushed_at": "2023-04-02T15:53:49Z"
+      "id": "aws-ml",
+      "category": "Certifications",
+      "title": "AWS Academy Machine Learning Foundations",
+      "issuer": "Amazon Web Services Academy \u00b7 Apr 2026",
+      "description": "Foundational machine learning concepts, model training, evaluation, and AWS SageMaker cloud workflows.",
+      "file": null,
+      "status": "Credential ready to attach"
     },
     {
-      "name": "calculator",
-      "title": "Web Calculator",
-      "role": "SDE",
-      "roles": [
-        "SDE"
-      ],
-      "featured": false,
-      "badge": "",
-      "summary": "Basic calculator interface built in HTML and CSS.",
-      "problem": "",
-      "solution": "",
-      "highlights": [],
-      "tags": [
-        "HTML",
-        "CSS"
-      ],
-      "language": "HTML",
-      "languages": {},
-      "total_bytes": 0,
-      "stars": 0,
-      "forks": 0,
-      "html_url": "https://github.com/ay2415/calculator",
-      "homepage": null,
-      "created_at": "2023-03-30T00:18:13Z",
-      "updated_at": "2023-03-30T16:07:26Z",
-      "pushed_at": "2023-03-30T16:25:24Z"
+      "id": "aws-cloud",
+      "category": "Certifications",
+      "title": "AWS Academy Cloud Foundations",
+      "issuer": "Amazon Web Services Academy \u00b7 Apr 2026",
+      "description": "Core AWS cloud architecture, IAM security, networking, compute, storage, and monitoring fundamentals.",
+      "file": null,
+      "status": "Credential ready to attach"
     },
     {
-      "languages": {},
-      "total_bytes": 0,
-      "stars": 0,
-      "forks": 0,
-      "html_url": null,
-      "homepage": null,
-      "problem": "Retention teams lacked clear visibility into which customer segments were most likely to cancel and why.",
-      "solution": "Wrote SQL queries and Python Pandas analysis over 50,000+ customer records, then built a Power BI dashboard with dynamic filters to isolate high risk customer groups.",
-      "highlights": [
-        "Analysed over 50,000 customer records to isolate contract type, charge tier, and tenure churn drivers.",
-        "Built dynamic Power BI dashboard filters allowing stakeholders to segment high risk groups easily.",
-        "Summarised clear findings and practical retention recommendations for business stakeholders."
-      ],
-      "name": "customer-churn-intelligence",
-      "title": "Customer Churn Intelligence Dashboard",
-      "role": "Data & Analytics",
-      "roles": [
-        "Data & Analytics"
-      ],
-      "featured": true,
-      "badge": "Data Analyst \u00b7 50,000+ Records",
-      "summary": "Exploratory data analysis across more than 50,000 customer records using SQL, Python, and Power BI to uncover churn drivers such as contract type, monthly charges, and tenure for retention teams.",
-      "tags": [
-        "SQL",
-        "Python",
-        "Pandas",
-        "Power BI",
-        "Data Analysis"
-      ],
-      "language": "SQL & Power BI",
-      "pushed_at": "2026-04-01T00:00:00Z"
+      "id": "ibm-ai",
+      "category": "Certifications",
+      "title": "IBM Introduction to Artificial Intelligence",
+      "issuer": "IBM SkillsBuild / Coursera",
+      "description": "Core artificial intelligence principles, machine learning concepts, and real world ethical deployment.",
+      "file": null,
+      "status": "Credential ready to attach"
     },
     {
-      "languages": {},
-      "total_bytes": 0,
-      "stars": 0,
-      "forks": 0,
-      "html_url": null,
-      "homepage": null,
-      "problem": "",
-      "solution": "",
-      "highlights": [],
-      "name": "retail-sales-customer-insights",
-      "title": "Retail Sales and Customer Insights Platform",
-      "role": "Data & Analytics",
-      "roles": [
-        "Data & Analytics"
-      ],
-      "featured": false,
-      "badge": "Data Analyst \u00b7 Power BI",
-      "summary": "Analysed sales data in SQL and Python to measure repeat customer revenue share, cleaned transaction logs, segmented buyers into three behavioural groups, and built a regional Power BI sales dashboard.",
-      "tags": [
-        "SQL",
-        "Python",
-        "Pandas",
-        "Power BI"
-      ],
-      "language": "SQL & Power BI",
-      "pushed_at": "2026-03-15T00:00:00Z"
-    },
-    {
-      "languages": {},
-      "total_bytes": 0,
-      "stars": 0,
-      "forks": 0,
-      "html_url": null,
-      "homepage": null,
-      "problem": "",
-      "solution": "",
-      "highlights": [],
-      "name": "edgeai-orchestrator",
-      "title": "EdgeAI Orchestrator: Model Deployment Platform",
-      "role": "SDE",
-      "roles": [
-        "SDE",
-        "AI & ML"
-      ],
-      "featured": false,
-      "badge": "MLOps & Serving",
-      "summary": "A Dockerized FastAPI model serving platform with versioning, health checks, and async WebSocket inference, benchmarking latency, memory, and CPU load across ONNX Runtime and Ollama.",
-      "tags": [
-        "Python",
-        "FastAPI",
-        "Docker",
-        "ONNX Runtime",
-        "Ollama",
-        "Linux"
-      ],
-      "language": "Python",
-      "pushed_at": "2026-06-01T00:00:00Z"
-    },
-    {
-      "languages": {},
-      "total_bytes": 0,
-      "stars": 0,
-      "forks": 0,
-      "html_url": null,
-      "homepage": null,
-      "problem": "",
-      "solution": "",
-      "highlights": [],
-      "name": "end-to-end-mlops-pipeline",
-      "title": "Automated MLOps Training and Serving Pipeline",
-      "role": "AI & ML",
-      "roles": [
-        "AI & ML",
-        "SDE"
-      ],
-      "featured": false,
-      "badge": "MLflow \u00b7 DVC \u00b7 CI/CD",
-      "summary": "Automated machine learning lifecycle combining data validation, MLflow experiment tracking, DVC dataset versioning, automated retraining, and Dockerized FastAPI serving via GitHub Actions.",
-      "tags": [
-        "Python",
-        "MLflow",
-        "DVC",
-        "Docker",
-        "FastAPI",
-        "GitHub Actions"
-      ],
-      "language": "Python",
-      "pushed_at": "2026-05-01T00:00:00Z"
-    },
-    {
-      "languages": {},
-      "total_bytes": 0,
-      "stars": 0,
-      "forks": 0,
-      "html_url": null,
-      "homepage": null,
-      "problem": "",
-      "solution": "",
-      "highlights": [],
-      "name": "dairy-operations-intelligence",
-      "title": "Dairy Processing Operations Intelligence Platform",
-      "role": "Data & Analytics",
-      "roles": [
-        "Data & Analytics",
-        "AI & ML"
-      ],
-      "featured": false,
-      "badge": "M.Eng Project \u00b7 XGBoost",
-      "summary": "A 2,000 line Python operations platform combining an XGBoost capacity forecaster, bottleneck detector, batch scheduler, and Claude API recommendation engine.",
-      "tags": [
-        "Python",
-        "XGBoost",
-        "Forecasting",
-        "Claude API"
-      ],
-      "language": "Python",
-      "pushed_at": "2026-02-01T00:00:00Z"
-    },
-    {
-      "languages": {},
-      "total_bytes": 0,
-      "stars": 0,
-      "forks": 0,
-      "html_url": null,
-      "homepage": null,
-      "problem": "",
-      "solution": "",
-      "highlights": [],
-      "name": "zysec-ai-dashboard",
-      "title": "ZySec Cybersecurity LLM Dashboard",
-      "role": "SDE",
-      "roles": [
-        "SDE",
-        "AI & ML"
-      ],
-      "featured": false,
-      "badge": "Team Build",
-      "summary": "Built a Streamlit dashboard for a cybersecurity LLM supporting both hosted (Hugging Face, Featherless) and local (vLLM, Ollama) inference with retry logic and clear error handling.",
-      "tags": [
-        "Python",
-        "Streamlit",
-        "Hugging Face",
-        "vLLM",
-        "Ollama"
-      ],
-      "language": "Python",
-      "pushed_at": "2026-04-15T00:00:00Z"
-    },
-    {
-      "languages": {},
-      "total_bytes": 0,
-      "stars": 0,
-      "forks": 0,
-      "html_url": null,
-      "homepage": null,
-      "problem": "",
-      "solution": "",
-      "highlights": [],
-      "name": "tgproperty-react-platform",
-      "title": "TGProperty Real Estate Platform",
-      "role": "SDE",
-      "roles": [
-        "SDE"
-      ],
-      "featured": false,
-      "badge": "Production React",
-      "summary": "Production frontend rebuild and rebrand in React and JavaScript for a Hyderabad real estate platform.",
-      "tags": [
-        "React",
-        "JavaScript"
-      ],
-      "language": "JavaScript",
-      "pushed_at": "2026-05-10T00:00:00Z"
+      "id": "cisco-pcap",
+      "category": "Certifications",
+      "title": "Cisco PCAP Programming Essentials in Python",
+      "issuer": "Cisco Networking Academy",
+      "description": "Python data structures, object oriented programming, modules, exceptions, and software engineering practices.",
+      "file": null,
+      "status": "Credential ready to attach"
     }
   ]
 };

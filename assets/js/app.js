@@ -1,19 +1,38 @@
 (() => {
-  const CACHE_KEY = 'ay2415_gh_cache_v4';
+  const CACHE_KEY = 'ay2415_gh_cache_v7';
   const CACHE_TTL_MS = 30 * 60 * 1000;
 
+  const SKILL_GROUPS = {
+    'AI and ML': {
+      desc: 'Training, evaluating, and governing machine learning, computer vision, NLP, and local LLM workflows.',
+      tools: ['Python', 'PyTorch', 'XGBoost', 'Scikit Learn', 'YOLOv8 and v9', 'ResNet18', 'DistilBERT', 'Ollama', 'LangChain', 'LangGraph', 'ChromaDB']
+    },
+    'Software (SDE)': {
+      desc: 'Building clean REST APIs, WebSocket services, authentication, database schemas, and responsive web front ends.',
+      tools: ['Python', 'FastAPI', 'React 18', 'JavaScript', 'Java', 'PostgreSQL', 'MongoDB', 'SQLite', 'Docker', 'REST APIs', 'Pytest', 'Git']
+    },
+    'Data Analytics': {
+      desc: 'Turning retail inventory logs, customer churn datasets, and multi million row financial streams into clear insights.',
+      tools: ['SQL', 'Python', 'Pandas', 'NumPy', 'Power BI', 'Streamlit', 'Plotly', 'K Means Clustering', 'Exploratory Data Analysis', 'Feature Engineering']
+    },
+    'Edge and Cloud': {
+      desc: 'Running real time computer vision offline on Raspberry Pi hardware and deploying cloud ML systems.',
+      tools: ['AWS SageMaker', 'AWS Lambda', 'API Gateway', 'S3 and DynamoDB', 'Microsoft Azure', 'Raspberry Pi 4', 'OpenCV', 'ONNX Runtime', 'GitHub Actions']
+    }
+  };
+
   const state = {
-    data: JSON.parse(JSON.stringify(window.PORTFOLIO_DATA || { username: 'ay2415', repos: [] })),
+    data: JSON.parse(JSON.stringify(window.PORTFOLIO_DATA || { username: 'ay2415', repos: [], credentials: [] })),
+    skillGroup: 'AI and ML',
     featuredRole: 'All',
+    expFilter: 'All',
+    credCategory: 'All',
     roleFilter: 'All',
     search: '',
-    includeSmall: false,
     syncing: false
   };
 
-  const SUBSTANTIAL_EXCLUDE = new Set([
-    'calculator', 'login', 'countdown-timer', 'temperature-converter', 'oibsip', 'python-'
-  ]);
+  const hiddenSet = new Set((state.data.hidden_repos || []).map(s => s.toLowerCase()));
 
   function escapeHtml(str) {
     return String(str ?? '')
@@ -41,38 +60,21 @@
   }
 
   function initTheme() {
-    const html = document.documentElement;
-    const saved = localStorage.getItem('portfolio_theme');
-    html.setAttribute('data-theme', saved === 'dark' ? 'dark' : 'light');
-
-    document.querySelectorAll('[data-theme-toggle]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const next = html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-        html.setAttribute('data-theme', next);
-        localStorage.setItem('portfolio_theme', next);
-      });
-    });
+    document.documentElement.setAttribute('data-theme', 'light');
   }
 
   function initChrome() {
-    const navbar = document.getElementById('navbar');
-    const navLinks = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
-    const sections = navLinks
-      .map(link => document.querySelector(link.getAttribute('href')))
-      .filter(Boolean);
+    const navLinks = Array.from(document.querySelectorAll('.rail-nav a[href^="#"]'));
+    const sections = navLinks.map(link => document.querySelector(link.getAttribute('href'))).filter(Boolean);
 
     const onScroll = () => {
-      navbar?.classList.toggle('scrolled', window.scrollY > 12);
-      if (sections.length) {
-        const scrollPos = window.scrollY + 140;
-        let activeId = '';
-        for (const sec of sections) {
-          if (sec.offsetTop <= scrollPos) activeId = `#${sec.id}`;
-        }
-        navLinks.forEach(link => {
-          link.classList.toggle('active', link.getAttribute('href') === activeId);
-        });
+      if (!sections.length) return;
+      const scrollPos = window.scrollY + 140;
+      let activeId = `#${sections[0].id}`;
+      for (const sec of sections) {
+        if (sec.offsetTop <= scrollPos) activeId = `#${sec.id}`;
       }
+      navLinks.forEach(link => link.classList.toggle('active', link.getAttribute('href') === activeId));
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
@@ -96,63 +98,131 @@
     });
   }
 
+  function renderSkills() {
+    const tabsEl = document.getElementById('skillTabs');
+    const bodyEl = document.getElementById('skillBody');
+    if (!tabsEl || !bodyEl) return;
+
+    tabsEl.querySelectorAll('.skill-tab').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.skillGroup === state.skillGroup);
+    });
+
+    const group = SKILL_GROUPS[state.skillGroup];
+    if (!group) return;
+    bodyEl.innerHTML = `
+      <p style="font-size:0.93rem;color:var(--text-secondary)">${escapeHtml(group.desc)}</p>
+      <div class="skills-list">
+        ${group.tools.map(t => `<span class="skill-pill">${escapeHtml(t)}</span>`).join('')}
+      </div>
+    `;
+  }
+
+  function getBadgeClass(badge, name) {
+    const b = (badge || '').toLowerCase();
+    if (b.includes('patent')) return 'amber';
+    if (name === 'aicost' || b.includes('m.eng') || b.includes('data')) return 'emerald';
+    return '';
+  }
+
   function renderFeatured() {
-    const grid = document.getElementById('featuredGrid');
-    if (!grid) return;
+    const feed = document.getElementById('featuredFeed');
+    if (!feed) return;
 
     let featured = (state.data.repos || []).filter(r => r.featured);
     if (state.featuredRole !== 'All') {
       featured = featured.filter(r => (r.roles || [r.role]).includes(state.featuredRole));
     }
 
-    grid.innerHTML = featured.map((repo, idx) => {
-      const badgeClass = repo.badge?.toLowerCase().includes('patent') ? 'patent' : '';
-      const isLead = state.featuredRole === 'All' && idx === 0 && repo.name === 'organiclink';
-
-      if (isLead) {
-        return `
-          <article class="project-card lead-card">
-            <div>
-              <span class="pill-badge ${badgeClass}">${escapeHtml(repo.badge || repo.role)}</span>
-              <h3 class="card-title">${escapeHtml(repo.title)}</h3>
-              <p class="card-summary" style="margin-bottom:1.15rem">${escapeHtml(repo.summary)}</p>
-              <div class="card-meta-stack" style="margin-bottom:1.25rem">${escapeHtml((repo.tags || []).slice(0, 6).join(' · '))}</div>
-              <div class="card-actions">
-                <button type="button" class="text-link" data-open-project="${escapeHtml(repo.name)}">Read how it works →</button>
-                <a href="${escapeHtml(repo.html_url)}" target="_blank" rel="noopener noreferrer" class="text-link">GitHub ↗</a>
-              </div>
-            </div>
-            <div class="lead-aside" aria-label="OrganicLink key results">
-              <div class="lead-metric-row"><span>Training dataset</span><strong>48,817 images</strong></div>
-              <div class="lead-metric-row"><span>Product classification</span><strong>96.8% accuracy</strong></div>
-              <div class="lead-metric-row"><span>Freshness grading</span><strong>98.3% accuracy</strong></div>
-              <div class="lead-metric-row"><span>Backend routers</span><strong>17 FastAPI routers</strong></div>
-              <div class="lead-metric-row"><span>Cloud deployment</span><strong>Microsoft Azure</strong></div>
-            </div>
-          </article>
-        `;
-      }
+    feed.innerHTML = featured.map((repo, idx) => {
+      const badgeTone = getBadgeClass(repo.badge, repo.name);
+      const isLead = state.featuredRole === 'All' && idx === 0;
+      const metricsHtml = repo.metrics?.length
+        ? `<div class="metrics-list">${repo.metrics.map(m => `<span class="metric-chip">${escapeHtml(m)}</span>`).join('')}</div>`
+        : '';
 
       return `
-        <article class="project-card">
-          <div>
-            <span class="pill-badge ${badgeClass}">${escapeHtml(repo.badge || repo.role)}</span>
-            <h3 class="card-title">${escapeHtml(repo.title)}</h3>
-            <p class="card-summary">${escapeHtml(repo.summary)}</p>
+        <article class="project-row ${isLead ? 'lead' : ''}">
+          <div class="project-row-top">
+            <span class="pill-badge ${badgeTone}">${escapeHtml(repo.badge || repo.role)}</span>
+            <span style="font-size:0.8rem;color:var(--muted)">${escapeHtml(repo.language || 'Case Study')}</span>
           </div>
-          <div>
-            <div class="card-meta-stack">${escapeHtml((repo.tags || []).slice(0, 5).join(' · '))}</div>
-            <div class="card-actions">
-              <button type="button" class="text-link" data-open-project="${escapeHtml(repo.name)}">Read how it works →</button>
-              ${repo.html_url ? `<a href="${escapeHtml(repo.html_url)}" target="_blank" rel="noopener noreferrer" class="text-link">GitHub ↗</a>` : `<span style="font-size:0.84rem;color:var(--muted)">Case Study</span>`}
+          <h3 class="card-title">${escapeHtml(repo.title)}</h3>
+          <p class="card-summary">${escapeHtml(repo.summary)}</p>
+          ${metricsHtml}
+          <div class="project-row-foot">
+            <span class="stack-text">${escapeHtml((repo.tags || []).slice(0, 6).join(' · '))}</span>
+            <div class="row-links">
+              <button type="button" class="text-link" data-open-project="${escapeHtml(repo.name)}">Read walkthrough →</button>
+              <button type="button" class="text-link" style="color:var(--muted);font-weight:500" data-share-project="${escapeHtml(repo.name)}">Copy link</button>
+              ${repo.html_url ? `<a href="${escapeHtml(repo.html_url)}" target="_blank" rel="noopener noreferrer" class="text-link">GitHub ↗</a>` : ''}
             </div>
           </div>
         </article>
       `;
     }).join('');
 
-    grid.querySelectorAll('[data-open-project]').forEach(btn => {
+    feed.querySelectorAll('[data-open-project]').forEach(btn => {
       btn.addEventListener('click', () => openProjectModal(btn.dataset.openProject));
+    });
+
+    feed.querySelectorAll('[data-share-project]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const url = `${window.location.origin}${window.location.pathname}?project=${encodeURIComponent(btn.dataset.shareProject)}`;
+        navigator.clipboard?.writeText(url);
+        showToast('Copied project link for your resume');
+      });
+    });
+  }
+
+  function filterExperience() {
+    document.querySelectorAll('#expPills .filter-pill').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.exp === state.expFilter);
+    });
+    document.querySelectorAll('.exp-card[data-exp-key]').forEach(card => {
+      const show = state.expFilter === 'All' || card.dataset.expKey === state.expFilter;
+      card.style.display = show ? 'block' : 'none';
+    });
+  }
+
+  function renderCredentials() {
+    const grid = document.getElementById('credentialsGrid');
+    if (!grid) return;
+
+    const creds = (state.data.credentials || []).filter(c =>
+      state.credCategory === 'All' || c.category === state.credCategory
+    );
+
+    grid.innerHTML = creds.map(cred => {
+      const hasFile = Boolean(cred.file);
+      return `
+        <article class="credential-card" id="cred_${escapeHtml(cred.id)}">
+          <div>
+            <div class="credential-top">
+              <span class="pill-badge">${escapeHtml(cred.category)}</span>
+              <span class="credential-status ${hasFile ? 'attached' : ''}">${hasFile ? 'Proof available' : escapeHtml(cred.status)}</span>
+            </div>
+            <h3 class="credential-title">${escapeHtml(cred.title)}</h3>
+            <div class="credential-issuer">${escapeHtml(cred.issuer)}</div>
+            <p class="credential-desc">${escapeHtml(cred.description)}</p>
+          </div>
+          <div class="project-row-foot" style="margin-top:0.4rem;padding-top:0.75rem">
+            <button type="button" class="text-link" data-open-doc="${escapeHtml(cred.id)}">${hasFile ? 'View Document →' : 'View Record →'}</button>
+            <button type="button" class="text-link" style="color:var(--muted);font-weight:500" data-share-doc="${escapeHtml(cred.id)}">Copy resume link</button>
+          </div>
+        </article>
+      `;
+    }).join('');
+
+    grid.querySelectorAll('[data-open-doc]').forEach(btn => {
+      btn.addEventListener('click', () => openDocModal(btn.dataset.openDoc));
+    });
+
+    grid.querySelectorAll('[data-share-doc]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const url = `${window.location.origin}${window.location.pathname}?doc=${encodeURIComponent(btn.dataset.shareDoc)}`;
+        navigator.clipboard?.writeText(url);
+        showToast('Copied direct credential link');
+      });
     });
   }
 
@@ -163,9 +233,6 @@
 
     const q = state.search.trim().toLowerCase();
     const list = (state.data.repos || []).filter(r => {
-      if (!state.includeSmall && !q && SUBSTANTIAL_EXCLUDE.has(r.name.toLowerCase())) {
-        return false;
-      }
       if (state.roleFilter !== 'All') {
         const roles = r.roles || [r.role];
         if (!roles.includes(state.roleFilter)) return false;
@@ -178,7 +245,7 @@
     }).sort((a, b) => Number(b.featured) - Number(a.featured) || new Date(b.pushed_at || 0) - new Date(a.pushed_at || 0));
 
     if (countEl) {
-      countEl.textContent = `Showing ${list.length} projects across GitHub and case studies`;
+      countEl.textContent = `Showing ${list.length} selected engineering, AI, ML and data projects`;
     }
 
     if (!list.length) {
@@ -187,22 +254,21 @@
     }
 
     grid.innerHTML = list.map(repo => {
-      const badgeClass = repo.badge?.toLowerCase().includes('patent') ? 'patent' : '';
+      const badgeTone = getBadgeClass(repo.badge, repo.name);
       return `
-        <article class="project-card">
-          <div>
-            ${repo.badge ? `<span class="pill-badge ${badgeClass}">${escapeHtml(repo.badge)}</span>` : `<span class="pill-badge">${escapeHtml(repo.role)}</span>`}
-            <h3 class="card-title">${escapeHtml(repo.title)}</h3>
-            <p class="card-summary">${escapeHtml(repo.summary)}</p>
+        <article class="project-row">
+          <div class="project-row-top">
+            <span class="pill-badge ${badgeTone}">${escapeHtml(repo.badge || repo.role)}</span>
+            <span style="font-size:0.8rem;color:var(--muted)">${escapeHtml(repo.language || 'Case Study')}</span>
           </div>
-          <div>
-            <div class="card-meta-stack">${escapeHtml((repo.tags || []).slice(0, 5).join(' · '))}${repo.pushed_at ? ` · Updated ${escapeHtml(formatDate(repo.pushed_at))}` : ''}</div>
-            <div class="card-actions">
+          <h3 class="card-title">${escapeHtml(repo.title)}</h3>
+          <p class="card-summary">${escapeHtml(repo.summary)}</p>
+          <div class="project-row-foot">
+            <span class="stack-text">${escapeHtml((repo.tags || []).slice(0, 5).join(' · '))}${repo.pushed_at ? ` · ${escapeHtml(formatDate(repo.pushed_at))}` : ''}</span>
+            <div class="row-links">
               <button type="button" class="text-link" data-open-project="${escapeHtml(repo.name)}">Details →</button>
-              <div style="display:flex;gap:1rem">
-                ${repo.homepage ? `<a href="${escapeHtml(repo.homepage)}" target="_blank" rel="noopener noreferrer" class="text-link">Live Demo ↗</a>` : ''}
-                ${repo.html_url ? `<a href="${escapeHtml(repo.html_url)}" target="_blank" rel="noopener noreferrer" class="text-link">GitHub ↗</a>` : ''}
-              </div>
+              ${repo.homepage ? `<a href="${escapeHtml(repo.homepage)}" target="_blank" rel="noopener noreferrer" class="text-link">Live Demo ↗</a>` : ''}
+              ${repo.html_url ? `<a href="${escapeHtml(repo.html_url)}" target="_blank" rel="noopener noreferrer" class="text-link">GitHub ↗</a>` : ''}
             </div>
           </div>
         </article>
@@ -215,18 +281,18 @@
   }
 
   function openProjectModal(repoName) {
-    const repo = (state.data.repos || []).find(r => r.name === repoName);
+    const repo = (state.data.repos || []).find(r => r.name.toLowerCase() === String(repoName).toLowerCase());
     const backdrop = document.getElementById('projectModal');
     const body = document.getElementById('projectModalBody');
     if (!repo || !backdrop || !body) return;
 
-    const badgeClass = repo.badge?.toLowerCase().includes('patent') ? 'patent' : '';
+    const badgeTone = getBadgeClass(repo.badge, repo.name);
     body.innerHTML = `
       <div class="modal-head">
         <div>
-          <span class="pill-badge ${badgeClass}" style="margin-bottom:0.6rem">${escapeHtml(repo.badge || repo.role)}</span>
-          <h2 class="card-title" style="font-size:1.5rem;margin-bottom:0.2rem">${escapeHtml(repo.title)}</h2>
-          <div style="font-size:0.86rem;color:var(--muted)">${repo.html_url ? `ay2415/${escapeHtml(repo.name)}` : 'Project Case Study'}${repo.pushed_at ? ` · Updated ${escapeHtml(formatDate(repo.pushed_at))}` : ''}</div>
+          <span class="pill-badge ${badgeTone}" style="margin-bottom:0.55rem">${escapeHtml(repo.badge || repo.role)}</span>
+          <h2 class="card-title" style="font-size:1.45rem;margin-bottom:0.2rem">${escapeHtml(repo.title)}</h2>
+          <div style="font-size:0.85rem;color:var(--muted)">${repo.html_url ? `ay2415/${escapeHtml(repo.name)}` : 'Project Case Study'}${repo.pushed_at ? ` · Updated ${escapeHtml(formatDate(repo.pushed_at))}` : ''}</div>
         </div>
         <button type="button" class="icon-btn" id="closeModalBtn" aria-label="Close">✕</button>
       </div>
@@ -261,7 +327,7 @@
         <p>${escapeHtml((repo.tags || []).join(' · '))}</p>
       </div>
 
-      <div style="display:flex;flex-wrap:wrap;gap:0.85rem;margin-top:1.75rem">
+      <div style="display:flex;flex-wrap:wrap;gap:0.85rem;margin-top:1.5rem">
         ${repo.html_url ? `<a href="${escapeHtml(repo.html_url)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">View Repository on GitHub ↗</a>` : ''}
         ${repo.homepage ? `<a href="${escapeHtml(repo.homepage)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Open Live Demo ↗</a>` : ''}
       </div>
@@ -271,6 +337,62 @@
     document.getElementById('closeModalBtn')?.addEventListener('click', () => backdrop.classList.remove('open'));
   }
 
+  function openDocModal(docId) {
+    const cred = (state.data.credentials || []).find(c => c.id === docId);
+    const backdrop = document.getElementById('projectModal');
+    const body = document.getElementById('projectModalBody');
+    if (!cred || !backdrop || !body) return;
+
+    let previewHtml = '';
+    if (cred.file) {
+      const lower = cred.file.toLowerCase();
+      if (lower.endsWith('.pdf')) {
+        previewHtml = `<iframe class="doc-preview-frame" src="${escapeHtml(cred.file)}" title="${escapeHtml(cred.title)}"></iframe>`;
+      } else {
+        previewHtml = `<img class="doc-preview-img" src="${escapeHtml(cred.file)}" alt="${escapeHtml(cred.title)}">`;
+      }
+    } else {
+      previewHtml = `
+        <div class="detail-section">
+          <h4>Verification File</h4>
+          <p>Document file can be attached here so anyone opening this resume link can preview and download the original PDF or image directly.</p>
+        </div>
+      `;
+    }
+
+    body.innerHTML = `
+      <div class="modal-head">
+        <div>
+          <span class="pill-badge" style="margin-bottom:0.55rem">${escapeHtml(cred.category)}</span>
+          <h2 class="card-title" style="font-size:1.4rem;margin-bottom:0.2rem">${escapeHtml(cred.title)}</h2>
+          <div style="font-size:0.86rem;color:var(--muted)">${escapeHtml(cred.issuer)}</div>
+        </div>
+        <button type="button" class="icon-btn" id="closeModalBtn" aria-label="Close">✕</button>
+      </div>
+      <p class="card-summary">${escapeHtml(cred.description)}</p>
+      ${previewHtml}
+      ${cred.file ? `
+        <div style="display:flex;flex-wrap:wrap;gap:0.85rem;margin-top:1.25rem">
+          <a href="${escapeHtml(cred.file)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Open Full Document ↗</a>
+        </div>
+      ` : ''}
+    `;
+
+    backdrop.classList.add('open');
+    document.getElementById('closeModalBtn')?.addEventListener('click', () => backdrop.classList.remove('open'));
+  }
+
+  function handleDeepLinks() {
+    const params = new URLSearchParams(window.location.search);
+    const projectParam = params.get('project');
+    const docParam = params.get('doc');
+    if (projectParam) {
+      openProjectModal(projectParam);
+    } else if (docParam) {
+      openDocModal(docParam);
+    }
+  }
+
   async function syncGitHubLive(force = false) {
     if (state.syncing) return;
 
@@ -278,7 +400,7 @@
       try {
         const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
         if (cached && Date.now() - cached.ts < CACHE_TTL_MS && cached.repos?.length) {
-          mergeLiveRepos(cached.user, cached.repos);
+          mergeLiveRepos(cached.repos);
           return;
         }
       } catch (_) {}
@@ -286,30 +408,33 @@
 
     state.syncing = true;
     try {
-      const [userRes, reposRes] = await Promise.all([
-        fetch('https://api.github.com/users/ay2415'),
-        fetch('https://api.github.com/users/ay2415/repos?per_page=100&sort=updated')
-      ]);
-      if (!userRes.ok || !reposRes.ok) throw new Error('API unavailable');
-      const [user, repos] = await Promise.all([userRes.json(), reposRes.json()]);
-      localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), user, repos }));
-      mergeLiveRepos(user, repos);
+      const reposRes = await fetch('https://api.github.com/users/ay2415/repos?per_page=100&sort=updated');
+      if (!reposRes.ok) throw new Error('API unavailable');
+      const repos = await reposRes.json();
+      localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), repos }));
+      mergeLiveRepos(repos);
       if (force) showToast('Updated from GitHub');
     } catch (_) {
-      if (force) showToast('Showing saved GitHub snapshot');
+      if (force) showToast('Showing saved portfolio snapshot');
     } finally {
       state.syncing = false;
     }
   }
 
-  function mergeLiveRepos(user, liveRepos) {
+  function mergeLiveRepos(liveRepos) {
     if (!Array.isArray(liveRepos)) return;
     const existingMap = new Map((state.data.repos || []).map(r => [r.name.toLowerCase(), r]));
     const merged = [];
 
+    for (const prev of state.data.repos || []) {
+      if (!prev.html_url) merged.push(prev);
+    }
+
     for (const lr of liveRepos) {
-      if (!lr?.name || lr.name.toLowerCase() === 'ay2415') continue;
-      const prev = existingMap.get(lr.name.toLowerCase());
+      if (!lr?.name) continue;
+      const key = lr.name.toLowerCase();
+      if (hiddenSet.has(key)) continue;
+      const prev = existingMap.get(key);
       if (prev) {
         merged.push({
           ...prev,
@@ -336,15 +461,7 @@
       }
     }
 
-    for (const prev of state.data.repos || []) {
-      if (!prev.html_url) merged.push(prev);
-    }
-
-    if (user?.avatar_url) {
-      state.data.avatar_url = user.avatar_url;
-    }
     if (merged.length) state.data.repos = merged;
-
     renderFeatured();
     renderCatalog();
   }
@@ -417,16 +534,42 @@
   document.addEventListener('DOMContentLoaded', () => {
     initTheme();
     initChrome();
+    renderSkills();
     renderFeatured();
+    filterExperience();
+    renderCredentials();
     renderCatalog();
     initContact();
     initVisitorCounter();
+    handleDeepLinks();
+
+    document.querySelectorAll('#skillTabs .skill-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.skillGroup = btn.dataset.skillGroup;
+        renderSkills();
+      });
+    });
 
     document.querySelectorAll('#featuredRolePills .filter-pill').forEach(btn => {
       btn.addEventListener('click', () => {
         state.featuredRole = btn.dataset.featuredRole;
         document.querySelectorAll('#featuredRolePills .filter-pill').forEach(b => b.classList.toggle('active', b === btn));
         renderFeatured();
+      });
+    });
+
+    document.querySelectorAll('#expPills .filter-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.expFilter = btn.dataset.exp;
+        filterExperience();
+      });
+    });
+
+    document.querySelectorAll('#credPills .filter-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.credCategory = btn.dataset.credCat;
+        document.querySelectorAll('#credPills .filter-pill').forEach(b => b.classList.toggle('active', b === btn));
+        renderCredentials();
       });
     });
 
@@ -443,12 +586,11 @@
       renderCatalog();
     });
 
-    document.getElementById('toggleSmallProjects')?.addEventListener('change', e => {
-      state.includeSmall = e.target.checked;
-      renderCatalog();
-    });
-
     document.getElementById('syncGithubBtn')?.addEventListener('click', () => syncGitHubLive(true));
+
+    document.querySelectorAll('[data-open-doc]').forEach(btn => {
+      btn.addEventListener('click', () => openDocModal(btn.dataset.openDoc));
+    });
 
     const projectModal = document.getElementById('projectModal');
     projectModal?.addEventListener('click', e => {

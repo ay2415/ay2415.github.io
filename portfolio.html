@@ -1,362 +1,365 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en-GB" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Aashrith Sai Yamsani: AI Engineer, Software Developer (SDE), Machine Learning Engineer, and Data Analyst in Limerick, Ireland.">
-  <title>Aashrith Sai Yamsani | AI, Software, ML and Data</title>
+  <meta name="description" content="Aashrith Sai Yamsani: AI and Machine Learning Developer, Software Engineer, and Sales Analyst in Limerick, Ireland.">
+  <title>Aashrith Sai Yamsani | AI, Software and Data Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body>
-  <header class="navbar" id="navbar">
-    <div class="nav-inner">
-      <a href="index.html" class="nav-brand">
-        <span class="brand-dot" aria-hidden="true"></span>
-        <span>Aashrith Sai</span>
-      </a>
-
-      <ul class="nav-links">
-        <li><a href="#focus">What I Do</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-
-      <div class="nav-actions">
-        <a href="projects.html" class="btn btn-outline btn-sm">All Projects</a>
-        <button type="button" class="icon-btn" data-theme-toggle aria-label="Switch color theme">
-          <svg class="moon-icon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
-          <svg class="sun-icon" viewBox="0 0 24 24"><path d="M12 18a6 6 0 1 1 0-12 6 6 0 0 1 0 12zm0-16a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0V3a1 1 0 0 1 1-1zm0 18a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0v-1a1 1 0 0 1 1-1zM3 11h1a1 1 0 1 1 0 2H3a1 1 0 1 1 0-2zm17 0h1a1 1 0 1 1 0 2h-1a1 1 0 1 1 0-2zM5.64 5.64a1 1 0 0 1 1.41 0l.71.7a1 1 0 0 1-1.42 1.42l-.7-.71a1 1 0 0 1 0-1.41zm11.31 11.31a1 1 0 0 1 1.41 0l.71.71a1 1 0 0 1-1.42 1.41l-.7-.7a1 1 0 0 1 0-1.42zm1.41-11.31a1 1 0 0 1 0 1.41l-.7.71a1 1 0 1 1-1.42-1.42l.71-.7a1 1 0 0 1 1.41 0zM7.05 16.95a1 1 0 0 1 0 1.41l-.7.71a1 1 0 1 1-1.42-1.41l.71-.71a1 1 0 0 1 1.41 0z"/></svg>
-        </button>
-        <button type="button" class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">☰</button>
-      </div>
-    </div>
+  <header class="site-header">
+    <a href="index.html" class="brand">
+      <span class="brand-mark" aria-hidden="true">AS</span>
+      <span>Aashrith Sai</span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#credentials">Proofs</a>
+      <a href="projects.html">All 20 Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">☰</button>
   </header>
 
   <div class="mobile-drawer" id="mobileDrawer">
     <div class="mobile-drawer-panel">
       <div style="display:flex;justify-content:space-between;align-items:center">
-        <span class="nav-brand"><span class="brand-dot"></span>Aashrith Sai</span>
+        <span class="brand"><span class="brand-mark">AS</span>Aashrith Sai</span>
         <button type="button" class="icon-btn" id="mobileCloseBtn" aria-label="Close menu">✕</button>
       </div>
       <ul class="mobile-drawer-links">
-        <li><a href="#focus">What I Do</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="projects.html">All Projects</a></li>
-        <li><a href="#experience">Experience</a></li>
+        <li><a href="#about">About and Skills</a></li>
+        <li><a href="#projects">Selected Projects</a></li>
+        <li><a href="#experience">Work Experience</a></li>
+        <li><a href="#credentials">Certificates and Proofs</a></li>
+        <li><a href="projects.html">All 20 Projects Archive</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </div>
   </div>
 
   <main>
-    <!-- Hero -->
+    <!-- Hero Section -->
     <section class="hero">
-      <div class="container">
-        <div class="hero-top">
-          <div class="hero-person">
-            <img class="avatar" src="assets/img/profile.jpg" alt="Aashrith Sai Yamsani">
-            <div class="person-meta">
-              <strong>Aashrith Sai Yamsani</strong>
-              Limerick, Ireland · Eligible to work in Ireland
-            </div>
-          </div>
+      <div>
+        <div class="eyebrow">AI and ML Developer · Software Engineer · Data Analyst</div>
+        <h1>Building clear,<br>reliable AI and<br>data systems.</h1>
+        <p>
+          I am Aashrith Sai Yamsani, an AI and Machine Learning Developer (M.Eng University of Limerick, 3.6 GPA) and Software Engineer based in Limerick, Ireland, with full work rights in Ireland. I build practical software across LLM governance, computer vision, cloud APIs, and commercial analytics.
+        </p>
+        <div class="hero-btns">
+          <a href="#projects" class="btn-coral">Explore Projects</a>
+          <a href="#credentials" class="btn-coral-outline">Certificates and Patent</a>
+        </div>
+      </div>
 
-          <h1 class="hero-title">
-            Building clear, reliable <span>AI, software and data</span> systems.
-          </h1>
+      <div class="photo-row">
+        <div class="photo-frame">
+          <img src="assets/img/profile.jpg?v=2" alt="Aashrith Sai Yamsani">
+        </div>
+        <div class="social-rail" aria-label="Quick contact links">
+          <a class="social-box" href="https://github.com/ay2415" target="_blank" rel="noopener noreferrer" title="GitHub">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.77.11 3.06.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+            <span>GitHub</span>
+          </a>
+          <a class="social-box" href="https://www.linkedin.com/in/aashrith-sai-yamsani/" target="_blank" rel="noopener noreferrer" title="LinkedIn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>
+            <span>LinkedIn</span>
+          </a>
+          <a class="social-box mail-box" href="mailto:yaashrithsai@gmail.com" data-copy="yaashrithsai@gmail.com" title="Email">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+            <span>Email</span>
+          </a>
+        </div>
+      </div>
+    </section>
 
-          <p class="hero-lead">
-            I am an AI and Machine Learning Developer with a strong foundation in Software Engineering and hands on industry experience across Data Analytics, Full Stack Development, and Computer Vision. Through my professional roles and internships at Mace Ireland, KodeBloom Technologies, and InLustro Learning, I have worked on diverse technical projects, from building backend APIs and web applications to developing data driven and intelligent solutions.
+    <!-- 01 About, Highlights & Technical Skills -->
+    <section class="band band-cream" id="about">
+      <div class="about-split">
+        <div>
+          <svg width="130" height="28" viewBox="0 0 130 28" fill="none" style="margin-bottom:0.85rem;display:block" aria-hidden="true">
+            <path d="M4 20C28 5 46 24 68 10C90 -2 108 20 124 12" stroke="#f59e0b" stroke-width="4.5" stroke-linecap="round" opacity="0.85"/>
+          </svg>
+          <div class="eyebrow">01 · About and Technical Skills</div>
+          <h2>Grounded engineering from models to metrics.</h2>
+          <p class="about-text">
+            Through my work at Mace Ireland and software engineering internships at KodeBloom Technology and InLustro Learning, I have contributed across data reporting, backend API engineering, and web interfaces.
           </p>
-
-          <div class="hero-actions">
-            <a href="#projects" class="btn btn-primary">Explore Selected Projects</a>
-            <a href="#contact" class="btn btn-outline">Get in Touch</a>
-          </div>
-
-          <div class="hero-links">
-            <a href="https://github.com/ay2415" target="_blank" rel="noopener noreferrer">GitHub</a>
-            <a href="https://www.linkedin.com/in/aashrith-sai-yamsani/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            <a href="mailto:yaashrithsai@gmail.com">yaashrithsai@gmail.com</a>
-          </div>
+          <p class="about-text">
+            From automated PII redaction and local Ollama benchmarking in AICost, to ResNet18 produce grading in OrganicLink, to a 2023 granted patent for assistive vision, I build systems that teams can inspect, test, and rely upon.
+          </p>
         </div>
 
-        <div class="hero-highlights">
-          <div>
-            <div class="highlight-label">Current Role</div>
-            <div class="highlight-value">Sales Analyst, Mace Ireland</div>
-            <div class="highlight-sub">Daily sales, margin, stock and dashboard reporting</div>
+        <div class="mini-stats">
+          <div class="stat-box">
+            <strong>Sales Analyst</strong>
+            <span>Mace Ireland · Nov 2025 to Present</span>
           </div>
-          <div>
-            <div class="highlight-label">Education</div>
-            <div class="highlight-value">M.Eng Computer Vision and AI</div>
-            <div class="highlight-sub">University of Limerick · GPA 3.6 / 4.0</div>
+          <div class="stat-box">
+            <strong>M.Eng CV and AI</strong>
+            <span>University of Limerick · GPA 3.6/4.0</span>
           </div>
-          <div>
-            <div class="highlight-label">Target Roles</div>
-            <div class="highlight-value">AI, Software (SDE), ML and Data</div>
-            <div class="highlight-sub">Python, SQL, FastAPI, PyTorch, React, Power BI</div>
+          <div class="stat-box">
+            <strong>2023 Patent</strong>
+            <span>Audible Sight real time assistive aid</span>
+          </div>
+          <div class="stat-box">
+            <strong>4 Certifications</strong>
+            <span>AWS ML · AWS Cloud · IBM AI · Cisco</span>
           </div>
         </div>
       </div>
-    </section>
 
-    <!-- What I Do -->
-    <section class="section section-band" id="focus">
-      <div class="container">
-        <div class="section-header-row">
-          <div class="section-intro">
-            <span class="eyebrow">What I Do</span>
-            <h2 class="section-title">Practical engineering across four areas.</h2>
-            <p class="section-subtitle">Focused on building software, machine learning models, and clear analytics that teams can rely on.</p>
-          </div>
+      <div class="skills-card">
+        <div class="skills-tabs" id="skillTabs" aria-label="Technical skills by focus">
+          <button type="button" class="skill-tab active" data-skill-group="AI and ML">AI and ML</button>
+          <button type="button" class="skill-tab" data-skill-group="Software (SDE)">Software (SDE)</button>
+          <button type="button" class="skill-tab" data-skill-group="Data Analytics">Data Analytics</button>
+          <button type="button" class="skill-tab" data-skill-group="Edge and Cloud">Edge and Cloud</button>
         </div>
-
-        <div class="focus-grid">
-          <div class="focus-item">
-            <h3>AI and Machine Learning</h3>
-            <p>Training and evaluating computer vision, NLP, and GenAI pipelines, from produce quality grading to urgent support ticket routing in under five seconds, tested cleanly without data leakage.</p>
-            <div class="focus-tools">Python · PyTorch · XGBoost · DistilBERT · LangChain · LangGraph · ChromaDB</div>
-          </div>
-
-          <div class="focus-item">
-            <h3>Software Engineering (SDE)</h3>
-            <p>Building production REST APIs, authentication, WebSocket audio streaming, and responsive React or Bootstrap front ends packaged with Docker on AWS and Azure.</p>
-            <div class="focus-tools">FastAPI · React · Java · PostgreSQL · MongoDB · Docker · AWS · Azure</div>
-          </div>
-
-          <div class="focus-item">
-            <h3>Data Analytics and Reporting</h3>
-            <p>Analysing millions of financial transactions, retail stock trends, and customer churn records to deliver clean SQL queries, Python scripts, and Power BI or Streamlit dashboards.</p>
-            <div class="focus-tools">SQL · Python · Pandas · Power BI · Plotly · Streamlit · K Means</div>
-          </div>
-
-          <div class="focus-item">
-            <h3>Edge AI and MLOps</h3>
-            <p>Running real time vision models offline on Raspberry Pi hardware, including a 2023 co invented patent filing, alongside MLflow experiment tracking and CI/CD pipelines.</p>
-            <div class="focus-tools">Raspberry Pi 4 · OpenCV · YOLOv8 and v9 · MLflow · ONNX Runtime · GitHub Actions</div>
-          </div>
-        </div>
+        <div id="skillBody"></div>
       </div>
     </section>
 
-    <!-- Featured Projects -->
-    <section class="section" id="projects">
-      <div class="container">
-        <div class="section-header-row">
-          <div class="section-intro">
-            <span class="eyebrow">Selected Work</span>
-            <h2 class="section-title">Projects, explained simply.</h2>
-            <p class="section-subtitle">Filter by role focus or open any project for a plain walkthrough of the problem and solution.</p>
-          </div>
-
-          <div class="filter-pills" id="featuredRolePills" aria-label="Filter featured projects by role">
-            <button type="button" class="filter-pill active" data-featured-role="All">All Featured</button>
-            <button type="button" class="filter-pill" data-featured-role="AI &amp; ML">AI and ML</button>
-            <button type="button" class="filter-pill" data-featured-role="SDE">Software (SDE)</button>
-            <button type="button" class="filter-pill" data-featured-role="Data &amp; Analytics">Data Analyst</button>
-            <button type="button" class="filter-pill" data-featured-role="Embedded &amp; Edge">Edge AI</button>
-          </div>
+    <!-- 02 Selected Projects -->
+    <section class="band" id="projects">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">02 · Selected Projects</div>
+          <h2>Work explained clearly.</h2>
+          <p class="sec-sub">Filter by target discipline or open any project for the full problem, architecture, and outcome walkthrough.</p>
         </div>
 
-        <div class="featured-grid" id="featuredGrid"></div>
+        <div class="filter-pills" id="featuredRolePills" aria-label="Filter featured projects by role">
+          <button type="button" class="filter-pill active" data-featured-role="All">All Featured</button>
+          <button type="button" class="filter-pill" data-featured-role="AI &amp; ML">AI and ML</button>
+          <button type="button" class="filter-pill" data-featured-role="SDE">Software (SDE)</button>
+          <button type="button" class="filter-pill" data-featured-role="Data &amp; Analytics">Data Analyst</button>
+          <button type="button" class="filter-pill" data-featured-role="Embedded &amp; Edge">Edge AI</button>
+        </div>
+      </div>
 
-        <div class="archive-callout">
+      <div class="projects-feed" id="featuredFeed"></div>
+
+      <div class="archive-callout">
+        <div>
+          <strong style="display:block;font-size:1.05rem">Explore the full project archive</strong>
+          <span style="font-size:0.9rem;color:var(--muted)">Includes SentinelAML, EdgeAI Orchestrator, MLOps Pipeline, and Retail Sales Insights across 20 curated projects.</span>
+        </div>
+        <a href="projects.html" class="btn-coral-outline btn-sm">All 20 Projects →</a>
+      </div>
+    </section>
+
+    <!-- 03 Work Experience -->
+    <section class="band band-cream" id="experience">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">03 · Work Experience</div>
+          <h2>Roles and internships.</h2>
+          <p class="sec-sub">Verified work across commercial sales analysis, backend APIs, and front end web development.</p>
+        </div>
+
+        <div class="filter-pills" id="expPills" aria-label="Filter work experience">
+          <button type="button" class="filter-pill active" data-exp="All">All Roles</button>
+          <button type="button" class="filter-pill" data-exp="mace">Mace Ireland</button>
+          <button type="button" class="filter-pill" data-exp="kodebloom">KodeBloom</button>
+          <button type="button" class="filter-pill" data-exp="inlustro">InLustro</button>
+        </div>
+      </div>
+
+      <div class="exp-timeline">
+        <article class="exp-card" data-exp-key="mace">
           <div>
-            <h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:1.15rem;margin-bottom:0.25rem">Explore the full project archive</h3>
-            <p style="color:var(--muted);font-size:0.94rem">View SentinelAML, EdgeAI Orchestrator, MLOps pipelines, Retail Sales Insights, and all GitHub repositories.</p>
+            <div class="exp-head">
+              <div>
+                <h3 class="exp-role">Sales Analyst</h3>
+                <div class="exp-org">Mace Ireland · Ireland</div>
+              </div>
+              <span class="exp-date">Nov 2025 to Present</span>
+            </div>
+            <ul class="timeline-bullets" style="margin-top:0.85rem">
+              <li>Analyse daily sales, profit margins, and purchasing patterns to inform product placement, pricing, and reordering decisions across the store.</li>
+              <li>Build structured dashboards for sales and stock reporting when deeper operational insight is required beyond standard daily figures.</li>
+              <li>Maintain inventory records and flag discrepancies so stock and supply chain figures remain accurate for ordering.</li>
+            </ul>
           </div>
-          <a href="projects.html" class="btn btn-outline">Browse All Projects →</a>
-        </div>
+          <div class="project-row-foot">
+            <span class="stack-text">Sales Reporting · Stock Analysis · Dashboards</span>
+            <button type="button" class="text-link" data-open-doc="mace-ireland">View details →</button>
+          </div>
+        </article>
+
+        <article class="exp-card" data-exp-key="kodebloom">
+          <div>
+            <div class="exp-head">
+              <div>
+                <h3 class="exp-role">Full Stack Developer Intern</h3>
+                <div class="exp-org">KodeBloom Technology and Services Pvt. Ltd. · Secunderabad, India (Remote)</div>
+              </div>
+              <span class="exp-date">Feb 2025 to Jul 2025</span>
+            </div>
+            <ul class="timeline-bullets" style="margin-top:0.85rem">
+              <li>Built REST API endpoints pulling data across 3 to 5 MongoDB collections into an internal employee CRM dashboard used by a team of roughly 20.</li>
+              <li>Owned data ingestion, query logic, authentication, API input validation, and CRUD workflows.</li>
+              <li>Designed 4 to 7 Figma UI screens for the CRM dashboard and collaborated with front end and QA colleagues in agile sprints.</li>
+            </ul>
+          </div>
+          <div class="project-row-foot">
+            <span class="stack-text">REST APIs · MongoDB · Authentication · Figma · Agile</span>
+            <button type="button" class="text-link" data-open-doc="kodebloom-internship">Internship proof →</button>
+          </div>
+        </article>
+
+        <article class="exp-card" data-exp-key="inlustro">
+          <div>
+            <div class="exp-head">
+              <div>
+                <h3 class="exp-role">Full Stack Development Intern</h3>
+                <div class="exp-org">InLustro Learning Pvt. Ltd. · Chennai, India</div>
+              </div>
+              <span class="exp-date">Sept 2023 to Mar 2024</span>
+            </div>
+            <ul class="timeline-bullets" style="margin-top:0.85rem">
+              <li>Built the front end of eHub, an electronic components marketplace for electricians and tradespeople, in a four person team using HTML, CSS, JavaScript, and Bootstrap.</li>
+              <li>Integrated the application with Firebase services and built the product catalogue pages.</li>
+              <li>Presented weekly progress to the client, demonstrated builds to leadership, and handed over the project at about 80% completion.</li>
+            </ul>
+          </div>
+          <div class="project-row-foot">
+            <span class="stack-text">HTML · CSS · JavaScript · Bootstrap · Firebase</span>
+            <button type="button" class="text-link" data-open-doc="inlustro-internship">Certificate and letter →</button>
+          </div>
+        </article>
       </div>
     </section>
 
-    <!-- Experience and Education -->
-    <section class="section section-band" id="experience">
-      <div class="container">
-        <div class="section-header-row">
-          <div class="section-intro">
-            <span class="eyebrow">Experience and Education</span>
-            <h2 class="section-title">Work history, degrees and certifications.</h2>
-          </div>
+    <!-- 04 Credentials and Proofs -->
+    <section class="band" id="credentials">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">04 · Certificates and Proofs</div>
+          <h2>Resume verification vault.</h2>
+          <p class="sec-sub">Select any record to inspect its details, preview attached proof, or copy a direct link for your CV.</p>
         </div>
 
-        <div class="timeline-list">
-          <div class="timeline-row">
-            <div>
-              <div class="timeline-when">Nov 2025 to Present</div>
-              <div class="timeline-place">Ireland</div>
-            </div>
-            <div>
-              <div class="timeline-title">Sales Analyst</div>
-              <div class="timeline-org">Mace Ireland</div>
-              <ul class="timeline-bullets">
-                <li>Analyse daily sales, profit margins, and sales trends to inform product placement, pricing, and reordering decisions across the store.</li>
-                <li>Build dashboards for sales and stock reporting when questions require deeper detail beyond standard daily figures.</li>
-                <li>Maintain inventory records and flag discrepancies so stock and supply chain data stay accurate for ordering.</li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="timeline-row">
-            <div>
-              <div class="timeline-when">Feb 2025 to Jul 2025</div>
-              <div class="timeline-place">Secunderabad, India (Remote)</div>
-            </div>
-            <div>
-              <div class="timeline-title">Full Stack Developer Intern</div>
-              <div class="timeline-org">KodeBloom Technology and Services Pvt. Ltd.</div>
-              <ul class="timeline-bullets">
-                <li>Built REST API endpoints pulling data across 3 to 5 MongoDB collections into an employee CRM dashboard used by a team of about 20.</li>
-                <li>Owned data ingestion, query logic, authentication, API input validation, and CRUD workflows.</li>
-                <li>Designed 4 to 7 Figma UI screens for the CRM dashboard alongside frontend and QA engineers.</li>
-                <li>Worked in agile sprints with daily standups, sprint planning, Jira task tracking, unit testing, code reviews, and CI/CD cycles.</li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="timeline-row">
-            <div>
-              <div class="timeline-when">Sept 2023 to Mar 2024</div>
-              <div class="timeline-place">Chennai, India</div>
-            </div>
-            <div>
-              <div class="timeline-title">Full Stack Development Intern</div>
-              <div class="timeline-org">InLustro Learning Pvt. Ltd.</div>
-              <ul class="timeline-bullets">
-                <li>As one of two front end developers in a four person team, built the front end of eHub, an online marketplace for electronic components aimed at electricians and handymen, using HTML, CSS, JavaScript, and Bootstrap.</li>
-                <li>Integrated the site with a Firebase backend and built the product listing pages.</li>
-                <li>Presented progress to the client every week and delivered their feedback in the next iteration.</li>
-                <li>Demoed product versions to the leadership team and handed the site over at about 80% completion at the end of the 6 month internship.</li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="timeline-row">
-            <div>
-              <div class="timeline-when">2025 to 2026</div>
-              <div class="timeline-place">Limerick, Ireland</div>
-            </div>
-            <div>
-              <div class="timeline-title">M.Eng in Computer Vision and Artificial Intelligence · GPA 3.6/4.0</div>
-              <div class="timeline-org">University of Limerick</div>
-              <p class="timeline-desc">Dissertation: OrganicLink (Digital Futures Innovation Lab, CE6013), a computer vision produce marketplace built with PyTorch, YOLOv8, FastAPI, PostgreSQL, and React 18 on Azure.</p>
-            </div>
-          </div>
-
-          <div class="timeline-row">
-            <div>
-              <div class="timeline-when">2021 to 2025</div>
-              <div class="timeline-place">Hyderabad, India</div>
-            </div>
-            <div>
-              <div class="timeline-title">B.Tech in Artificial Intelligence and Machine Learning · CGPA 8.56/10</div>
-              <div class="timeline-org">MLR Institute of Technology</div>
-              <p class="timeline-desc">First Class. Coursework in Data Structures and Algorithms, C and C++, Databases, Machine Learning, and Software Engineering. Co inventor on the 2023 Audible Sight patent filing.</p>
-            </div>
-          </div>
-
-          <div class="timeline-row">
-            <div>
-              <div class="timeline-when">Certifications</div>
-            </div>
-            <div>
-              <div class="timeline-title">AWS, IBM and Cisco Credentials</div>
-              <p class="timeline-desc">AWS Academy Machine Learning Foundations (Apr 2026) · AWS Academy Cloud Foundations (Apr 2026) · IBM Introduction to Artificial Intelligence · Cisco PCAP Programming Essentials in Python.</p>
-            </div>
-          </div>
+        <div class="filter-pills" id="credPills" aria-label="Filter credentials">
+          <button type="button" class="filter-pill active" data-cred-cat="All">All</button>
+          <button type="button" class="filter-pill" data-cred-cat="Experience">Experience</button>
+          <button type="button" class="filter-pill" data-cred-cat="Patent">Patent</button>
+          <button type="button" class="filter-pill" data-cred-cat="Education">Education</button>
+          <button type="button" class="filter-pill" data-cred-cat="Certifications">Certifications</button>
         </div>
       </div>
+
+      <div class="credentials-grid" id="credentialsGrid"></div>
     </section>
 
-    <!-- Contact -->
-    <section class="section" id="contact">
-      <div class="container">
-        <div class="section-header-row">
-          <div class="section-intro">
-            <span class="eyebrow">Contact</span>
-            <h2 class="section-title">Let us talk.</h2>
-            <p class="section-subtitle">Open to graduate and junior roles in AI and ML, Software Engineering (SDE), and Data Analytics.</p>
+    <!-- 05 Contact -->
+    <section class="band band-cream" id="contact" style="border-bottom:none">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">05 · Contact</div>
+          <h2>Get in touch.</h2>
+          <p class="sec-sub">Open to graduate and early career opportunities across AI and ML, Software Engineering, and Data Analytics in Ireland.</p>
+        </div>
+      </div>
+
+      <div class="contact-layout">
+        <div class="contact-links-list">
+          <div class="contact-entry">
+            <div>
+              <div class="contact-label">Email</div>
+              <a href="mailto:yaashrithsai@gmail.com" class="contact-value">yaashrithsai@gmail.com</a>
+            </div>
+            <button type="button" class="btn-coral-outline btn-sm" data-copy="yaashrithsai@gmail.com">Copy</button>
+          </div>
+
+          <div class="contact-entry">
+            <div>
+              <div class="contact-label">Phone</div>
+              <a href="tel:+353892020981" class="contact-value">+353 89 202 0981</a>
+            </div>
+            <button type="button" class="btn-coral-outline btn-sm" data-copy="+353892020981">Copy</button>
+          </div>
+
+          <div class="contact-entry">
+            <div>
+              <div class="contact-label">GitHub</div>
+              <a href="https://github.com/ay2415" target="_blank" rel="noopener noreferrer" class="contact-value">github.com/ay2415</a>
+            </div>
+            <a href="https://github.com/ay2415" target="_blank" rel="noopener noreferrer" class="text-link">Visit ↗</a>
+          </div>
+
+          <div class="contact-entry">
+            <div>
+              <div class="contact-label">LinkedIn</div>
+              <a href="https://www.linkedin.com/in/aashrith-sai-yamsani/" target="_blank" rel="noopener noreferrer" class="contact-value">Aashrith Sai Yamsani</a>
+            </div>
+            <a href="https://www.linkedin.com/in/aashrith-sai-yamsani/" target="_blank" rel="noopener noreferrer" class="text-link">Visit ↗</a>
           </div>
         </div>
 
-        <div class="contact-layout">
-          <div class="contact-links-list">
-            <div class="contact-entry">
-              <div>
-                <div class="contact-label">Email</div>
-                <a href="mailto:yaashrithsai@gmail.com" class="contact-value">yaashrithsai@gmail.com</a>
-              </div>
-              <button type="button" class="btn btn-outline btn-sm" data-copy="yaashrithsai@gmail.com">Copy</button>
-            </div>
-
-            <div class="contact-entry">
-              <div>
-                <div class="contact-label">Phone</div>
-                <a href="tel:+353892020981" class="contact-value">+353 89 202 0981</a>
-              </div>
-              <button type="button" class="btn btn-outline btn-sm" data-copy="+353892020981">Copy</button>
-            </div>
-
-            <div class="contact-entry">
-              <div>
-                <div class="contact-label">GitHub</div>
-                <a href="https://github.com/ay2415" target="_blank" rel="noopener noreferrer" class="contact-value">github.com/ay2415</a>
-              </div>
-              <a href="https://github.com/ay2415" target="_blank" rel="noopener noreferrer" class="text-link">Visit ↗</a>
-            </div>
-
-            <div class="contact-entry">
-              <div>
-                <div class="contact-label">LinkedIn</div>
-                <a href="https://www.linkedin.com/in/aashrith-sai-yamsani/" target="_blank" rel="noopener noreferrer" class="contact-value">Aashrith Sai Yamsani</a>
-              </div>
-              <a href="https://www.linkedin.com/in/aashrith-sai-yamsani/" target="_blank" rel="noopener noreferrer" class="text-link">Visit ↗</a>
-            </div>
+        <form class="contact-form" id="contactForm">
+          <div>
+            <label class="form-label" for="inquiryTopic">Role or enquiry topic</label>
+            <select id="inquiryTopic" class="form-control">
+              <option value="AI and ML Engineer Role">AI and ML Engineer Role</option>
+              <option value="Software Engineer (SDE) Role">Software Engineer (SDE) Role</option>
+              <option value="Data Analyst Role">Data Analyst Role</option>
+              <option value="Project Collaboration">Project Collaboration</option>
+            </select>
           </div>
-
-          <form class="contact-form" id="contactForm">
-            <div class="form-group">
-              <label class="form-label" for="inquiryTopic">Role or topic</label>
-              <select id="inquiryTopic" class="form-control">
-                <option value="AI and ML Engineer Role">AI and ML Engineer Role</option>
-                <option value="Software Engineer (SDE) Role">Software Engineer (SDE) Role</option>
-                <option value="Data Analyst Role">Data Analyst Role</option>
-                <option value="Project Collaboration">Project Collaboration</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label class="form-label" for="inquiryName">Your name</label>
-              <input type="text" id="inquiryName" class="form-control" placeholder="Your name or company">
-            </div>
-            <div class="form-group">
-              <label class="form-label" for="inquiryMessage">Message</label>
-              <textarea id="inquiryMessage" class="form-control" placeholder="Share a quick note about the role or project..."></textarea>
-            </div>
-            <button type="submit" class="btn btn-primary" style="width:100%">Send Email</button>
-          </form>
-        </div>
+          <div>
+            <label class="form-label" for="inquiryName">Your name</label>
+            <input type="text" id="inquiryName" class="form-control" placeholder="Your name or organisation">
+          </div>
+          <div>
+            <label class="form-label" for="inquiryMessage">Message</label>
+            <textarea id="inquiryMessage" class="form-control" placeholder="Share a brief note regarding the role or project..."></textarea>
+          </div>
+          <button type="submit" class="btn-coral" style="width:100%">Send Email</button>
+        </form>
       </div>
     </section>
   </main>
 
-  <footer>
-    <div class="container footer-inner">
-      <span>© 2026 Aashrith Sai Yamsani</span>
-      <span>Limerick, Ireland</span>
-      <span class="footer-visitors" title="Page views" aria-live="polite">
-        <span class="visitor-dot" aria-hidden="true">◉</span>
-        <span id="visitorCountText">...</span>
-      </span>
+  <footer class="portfolio-footer">
+    <div class="pf-top">
+      <div>
+        <strong style="font-size:1.05rem;color:var(--green)">Aashrith Sai Yamsani</strong>
+        <div style="font-size:0.86rem;color:var(--muted);margin-top:0.2rem">Limerick, Ireland · Eligible to work full time in Ireland</div>
+      </div>
+      <div class="pf-links">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#credentials">Proofs</a>
+        <a href="projects.html">All 20 Projects</a>
+      </div>
+    </div>
+    <div class="pf-bottom">
+      <span>© 2026 Aashrith Sai Yamsani · AI, Software and Data Portfolio</span>
+      <div class="pf-social">
+        <a href="https://github.com/ay2415" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/aashrith-sai-yamsani/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="mailto:yaashrithsai@gmail.com">yaashrithsai@gmail.com</a>
+        <span class="visitor-badge" title="Page views" aria-live="polite">
+          <span style="color:var(--green)" aria-hidden="true">◉</span>
+          <span id="visitorCountText">...</span>
+        </span>
+      </div>
     </div>
   </footer>
 
-  <!-- Project Modal -->
-  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-label="Project walkthrough">
+  <!-- Modal -->
+  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-label="Details">
     <div class="modal-card" id="projectModalBody"></div>
   </div>
 
