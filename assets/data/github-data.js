@@ -320,7 +320,7 @@ window.PORTFOLIO_DATA = {
     },
     {
       "name": "organiclink",
-      "title": "OrganicLink: Smart Produce Marketplace",
+      "title": "OrganicLink: Full Stack Computer Vision Marketplace & Quality Arbitration Platform",
       "role": "AI & ML",
       "roles": [
         "AI & ML",
@@ -328,31 +328,32 @@ window.PORTFOLIO_DATA = {
         "Data & Analytics"
       ],
       "featured": true,
-      "badge": "M.Eng Dissertation \u00b7 University of Limerick",
-      "summary": "An online marketplace for Irish organic farmers that checks fruit and vegetable quality directly from photos. Built with React 18, FastAPI, PostgreSQL, and PyTorch models trained on 48,817 images, reaching 96.8% product and 98.3% freshness accuracy.",
-      "problem": "When farms sell fresh produce online, buyers cannot inspect quality before delivery, leading to disputes and wasted food.",
-      "solution": "Built a marketplace with separate farmer, buyer, and admin roles, 17 FastAPI routers, QR traceability records, PDF invoices, and a two stage YOLOv8 and ResNet18 grading pipeline deployed on Azure.",
+      "badge": "M.Eng Capstone Thesis · University of Limerick",
+      "summary": "Built a complete Irish organic produce marketplace featuring a multi head ResNet18 and YOLOv8 grading pipeline and a dual inspection variance protocol that holds escrow payments on transit quality drops (>10%).",
+      "problem": "When farms sell organic produce online, buyers cannot inspect freshness prior to delivery, causing disputes over transit bruising, quality variance, and unfair escrow settlements.",
+      "solution": "Engineered a singleton PyTorch inference service combining shared ResNet18 multi head classification with OpenCV HSV colourimetry (80:20 weighting), perceptual hash deduplication across 46,867 images, YOLOv8 bulk tray detection, and an explicit FastAPI and PostgreSQL order lifecycle state machine.",
       "highlights": [
-        "Trained a shared ResNet18 backbone on 48,817 images across 14 product classes, reaching 96.8% product and 98.3% quality accuracy.",
-        "Blended 80% neural network confidence with 20% OpenCV colour metrics into A, B, C, and R grades.",
-        "Discovered with perceptual hashing that 34.7% to 61.8% of public training images were near duplicates, then rebuilt grouped splits for honest evaluation.",
-        "Added YOLOv8 tray detection for batch grading and a dispatch vs delivery inspection hold when quality drops."
+        "Multi Head & Hybrid Vision Engine: Engineered a singleton PyTorch inference service combining a shared ResNet18 backbone (14 produce species plus binary fresh or defect heads) with OpenCV HSV colourimetry (80:20 weighting), achieving 96.8% product classification accuracy and 98.3% quality grading accuracy on a held out test set.",
+        "Leakage Free Dataset Curation: Audited 46,867 images using perceptual hashing and Hamming distance, isolating 16,267 near duplicates (34.7%) into a grouped train and test split and rejecting a third dataset with 61.8% contamination.",
+        "Two Stage Bulk Detection & Backend State Machine: Built a YOLOv8 bulk grading pipeline with IoU filtering (0.50), 95% central bounding box shrinkage, whole image mismatch pre checks, JWT role based access, QR traceability passports, and an explicit order lifecycle state machine in FastAPI and PostgreSQL.",
+        "Dual Inspection Escrow Arbitration: Compares farm dispatch and buyer delivery grades automatically, holding escrow payment whenever transit quality variance exceeds 10%."
       ],
       "metrics": [
-        "48,817 training images",
-        "96.8% product accuracy",
-        "98.3% freshness accuracy",
-        "17 FastAPI routers"
+        "96.8% species accuracy",
+        "98.3% grading accuracy",
+        "46,867 images audited",
+        ">10% escrow hold"
       ],
       "tags": [
-        "Python",
         "FastAPI",
-        "React 18",
-        "PostgreSQL",
+        "React",
         "PyTorch",
+        "ResNet18",
         "YOLOv8",
         "OpenCV",
-        "Azure"
+        "SQLAlchemy",
+        "PostgreSQL",
+        "Docker"
       ],
       "language": "Python",
       "languages": {
@@ -494,6 +495,89 @@ window.PORTFOLIO_DATA = {
       "pushed_at": "2026-08-15T18:17:59Z"
     },
     {
+      "name": "aws-serverless-ticket-classifier",
+      "title": "Serverless NLP Ticket Classification API on AWS",
+      "role": "AI & ML",
+      "roles": [
+        "AI & ML",
+        "SDE",
+        "Data & Analytics"
+      ],
+      "featured": true,
+      "badge": "AWS Serverless · Ireland Region",
+      "summary": "Deployed a low latency serverless text classification microservice in the AWS Ireland region to automate customer support routing across five ticket categories at 35 ms complete API response time.",
+      "problem": "Manual helpdesk triage delays routing across support queues, whereas always on cloud servers inflate hosting cost for lightweight NLP workloads.",
+      "solution": "Built a Scikit Learn TF IDF and Logistic Regression pipeline tuned via GridSearchCV in Amazon SageMaker Notebook, serialised model artefacts to Amazon S3, and deployed AWS Lambda behind Amazon API Gateway with least privilege IAM execution roles.",
+      "highlights": [
+        "ML Training & Tuning: Built a Scikit Learn NLP pipeline (TF IDF vectorisation plus Logistic Regression), tuned hyperparameters via GridSearchCV in Amazon SageMaker Notebook, and serialised model artefacts (model.joblib) to Amazon S3.",
+        "Serverless API & Least Privilege Security: Integrated AWS Lambda (with custom NumPy, SciPy, and Scikit Learn layers) behind an Amazon API Gateway POST /predict endpoint, governed by least privilege AWS IAM execution roles.",
+        "Verified Latency & Cost Efficiency: Validated live JSON inference via Postman (35 ms complete API response time) while keeping total cloud infrastructure spend at $2.16/month in the AWS Ireland region."
+      ],
+      "metrics": [
+        "35 ms API latency",
+        "$2.16/month cloud cost",
+        "5 ticket categories",
+        "AWS Ireland region"
+      ],
+      "tags": [
+        "Python",
+        "Scikit Learn",
+        "AWS Lambda",
+        "Amazon API Gateway",
+        "Amazon S3",
+        "Amazon SageMaker",
+        "AWS IAM"
+      ],
+      "language": "Python",
+      "languages": {},
+      "total_bytes": 0,
+      "stars": 0,
+      "forks": 0,
+      "html_url": null,
+      "homepage": null
+    },
+    {
+      "name": "edge-ai-face-mask-detection",
+      "title": "Edge AI Face Mask Compliance System (OpenMV IMXRT1060)",
+      "role": "Embedded & Edge",
+      "roles": [
+        "Embedded & Edge",
+        "AI & ML",
+        "SDE"
+      ],
+      "featured": true,
+      "badge": "EE6008 Team · 21% Core ML Ownership",
+      "summary": "Co developed an offline capable embedded computer vision system running quantised int8 TensorFlow Lite inference on an ARM Cortex M7 microcontroller with sub second alerting.",
+      "problem": "Streaming video continuously to cloud servers introduces bandwidth load, privacy concerns, and notification lag for local compliance monitoring.",
+      "solution": "Owned 21% of the five person EE6008 module team delivery covering Edge Impulse model design, training, and int8 quantisation, paired with conditional Haar Cascade face gating and WiFi alerts to Flask and Telegram.",
+      "highlights": [
+        "Model Design & Quantisation (Core Ownership, 21% of 5 person team): Designed, trained, and tuned a binary int8 quantised TensorFlow Lite classifier in Edge Impulse, achieving 91.2% validation accuracy and 0.88 weighted F1 / 0.88 ROC AUC on an unseen held out test set while cutting model footprint by roughly 75%.",
+        "Conditional Edge Pipeline: Gated TFLite classification behind a ROM based Haar Cascade face detector (240x160 HQVGA greyscale), sustaining 45 to 47 FPS in idle mode and 12 to 21 FPS during active face classification.",
+        "Confidence Gating & Alerting: Enforced an 80% confidence threshold and 5 second cooldown (producing 0 false positive alerts in live testing), transmitting 6.4 to 7.5 KB JPEG frames over WiFi to a Flask server and Telegram bot in under 1 second."
+      ],
+      "metrics": [
+        "91.2% val accuracy",
+        "0.88 F1 & ROC AUC",
+        "~75% footprint cut",
+        "0 false positive alerts"
+      ],
+      "tags": [
+        "TensorFlow Lite (int8)",
+        "Edge Impulse",
+        "MicroPython",
+        "OpenMV IMXRT1060",
+        "Flask",
+        "REST APIs"
+      ],
+      "language": "Python",
+      "languages": {},
+      "total_bytes": 0,
+      "stars": 0,
+      "forks": 0,
+      "html_url": null,
+      "homepage": null
+    },
+    {
       "name": "smart-ticket-system",
       "title": "Smart Support Ticket Triage on AWS",
       "role": "AI & ML",
@@ -596,7 +680,7 @@ window.PORTFOLIO_DATA = {
       ],
       "featured": false,
       "badge": "University of Limerick",
-      "summary": "University of Limerick graduate notebooks covering neural networks from scratch, regularization, Keras CNNs, MobileNet, weight pruning, and quantization.",
+      "summary": "University of Limerick graduate notebooks covering neural networks from scratch, regularisation, Keras CNNs, MobileNet, weight pruning, and quantisation.",
       "problem": "",
       "solution": "",
       "highlights": [],
@@ -606,7 +690,7 @@ window.PORTFOLIO_DATA = {
         "Python",
         "Keras",
         "MobileNet",
-        "Quantization"
+        "Quantisation"
       ],
       "language": "Jupyter Notebook",
       "languages": {
@@ -739,7 +823,7 @@ window.PORTFOLIO_DATA = {
       ],
       "featured": false,
       "badge": "Security Engineering",
-      "summary": "Security engineering challenge patching banking vulnerabilities including weak MD5 hashing, timing attacks, transfer race conditions, and missing authorization checks.",
+      "summary": "Security engineering challenge patching banking vulnerabilities including weak MD5 hashing, timing attacks, transfer race conditions, and missing authorisation checks.",
       "problem": "",
       "solution": "",
       "highlights": [],
