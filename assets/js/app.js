@@ -134,6 +134,19 @@
         const show = state.featuredRole === 'All' || roles.includes(state.featuredRole);
         card.style.display = show ? '' : 'none';
       });
+      if (!feed.dataset.boundStaticActions) {
+        feed.dataset.boundStaticActions = 'true';
+        feed.querySelectorAll('[data-open-project]').forEach(btn => {
+          btn.addEventListener('click', () => openProjectModal(btn.dataset.openProject));
+        });
+        feed.querySelectorAll('[data-share-project]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const url = `${window.location.origin}${window.location.pathname}?project=${encodeURIComponent(btn.dataset.shareProject)}`;
+            navigator.clipboard?.writeText(url);
+            showToast('Copied project link for your resume');
+          });
+        });
+      }
       return;
     }
 
@@ -312,14 +325,20 @@
 
     grid.innerHTML = list.map(repo => {
       const badgeTone = getBadgeClass(repo.badge, repo.name);
+      const coverSrc = getProjectCover(repo);
+      const metricsHtml = repo.metrics?.length
+        ? `<div class="metrics-list">${repo.metrics.slice(0, 3).map(m => `<span class="metric-chip">${escapeHtml(m)}</span>`).join('')}</div>`
+        : '';
       return `
         <article class="project-row">
+          ${coverSrc ? `<figure class="project-cover"><img src="${escapeHtml(coverSrc)}" alt="${escapeHtml(repo.title)}" loading="lazy"></figure>` : ''}
           <div class="project-row-top">
             <span class="pill-badge ${badgeTone}">${escapeHtml(repo.badge || repo.role)}</span>
             <span style="font-size:0.8rem;color:var(--muted)">${escapeHtml(repo.language || 'Case Study')}</span>
           </div>
           <h3 class="card-title">${escapeHtml(repo.title)}</h3>
           <p class="card-summary">${escapeHtml(repo.summary)}</p>
+          ${metricsHtml}
           <div class="project-row-foot">
             <span class="stack-text">${escapeHtml((repo.tags || []).slice(0, 5).join(' · '))}${repo.pushed_at ? ` · ${escapeHtml(formatDate(repo.pushed_at))}` : ''}</span>
             <div class="row-links">
@@ -337,6 +356,21 @@
     });
   }
 
+  const PROJECT_COVERS = {
+    'organiclink': 'assets/img/projects/organiclink.jpg?v=2',
+    'sentinel-aml': 'assets/img/projects/sentinel-aml.jpg?v=2',
+    'livescribe_ai': 'assets/img/projects/livescribe.jpg?v=2',
+    'smart-ticket-system': 'assets/img/projects/smart-ticket.jpg?v=2',
+    'aws-serverless-ticket-classifier': 'assets/img/projects/aws-serverless.jpg?v=2',
+    'edge-ai-face-mask-detection': 'assets/img/projects/edge-mask.jpg?v=2',
+    'deep-learning-project-using-openmv-device': 'assets/img/projects/edge-mask.jpg?v=2'
+  };
+
+  function getProjectCover(repo) {
+    const key = String(repo?.name || '').toLowerCase();
+    return PROJECT_COVERS[key] || '';
+  }
+
   function openProjectModal(repoName) {
     const repo = (state.data.repos || []).find(r => r.name.toLowerCase() === String(repoName).toLowerCase());
     const backdrop = document.getElementById('projectModal');
@@ -344,6 +378,7 @@
     if (!repo || !backdrop || !body) return;
 
     const badgeTone = getBadgeClass(repo.badge, repo.name);
+    const coverImg = getProjectCover(repo);
     body.innerHTML = `
       <div class="modal-head">
         <div>
@@ -353,6 +388,8 @@
         </div>
         <button type="button" class="icon-btn" id="closeModalBtn" aria-label="Close">✕</button>
       </div>
+
+      ${coverImg ? `<figure class="modal-cover"><img src="${escapeHtml(coverImg)}" alt="${escapeHtml(repo.title)}"></figure>` : ''}
 
       <p class="card-summary">${escapeHtml(repo.summary)}</p>
 
@@ -444,11 +481,39 @@
     const params = new URLSearchParams(window.location.search);
     const projectParam = params.get('project');
     const docParam = params.get('doc');
+    const qParam = params.get('q');
+    const roleParam = params.get('role');
+    if (qParam) {
+      state.search = qParam;
+      const searchInput = document.getElementById('catalogSearch');
+      if (searchInput) searchInput.value = qParam;
+    }
+    if (roleParam) {
+      state.roleFilter = roleParam;
+      document.querySelectorAll('#rolePills .filter-pill').forEach(b => {
+        b.classList.toggle('active', b.dataset.roleFilter === roleParam);
+      });
+    }
+    if (qParam || roleParam) renderCatalog();
     if (projectParam) {
       openProjectModal(projectParam);
     } else if (docParam) {
       openDocModal(docParam);
     }
+  }
+
+  function initScrollEnhancements() {
+    const bar = document.getElementById('scrollProgress');
+    const topBtn = document.getElementById('backToTop');
+    const onScroll = () => {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      if (bar) bar.style.width = `${Math.min(100, (scrollTop / maxScroll) * 100).toFixed(1)}%`;
+      if (topBtn) topBtn.classList.toggle('visible', scrollTop > 420);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    topBtn?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
   }
 
   async function syncGitHubLive(force = false) {
@@ -481,42 +546,53 @@
 
   function mergeLiveRepos(liveRepos) {
     if (!Array.isArray(liveRepos)) return;
-    const existingMap = new Map((state.data.repos || []).map(r => [r.name.toLowerCase(), r]));
-    const merged = [];
-
-    for (const prev of state.data.repos || []) {
-      if (!prev.html_url) merged.push(prev);
+    const liveByKey = new Map();
+    const liveByUrl = new Map();
+    for (const lr of liveRepos) {
+      if (!lr?.name) continue;
+      liveByKey.set(lr.name.toLowerCase(), lr);
+      if (lr.html_url) liveByUrl.set(lr.html_url.toLowerCase(), lr);
     }
+
+    const usedUrls = new Set();
+    const usedKeys = new Set();
+    const merged = (state.data.repos || []).map(prev => {
+      const k = String(prev.name || '').toLowerCase();
+      const u = String(prev.html_url || '').toLowerCase();
+      const lr = liveByKey.get(k) || (u ? liveByUrl.get(u) : null);
+      usedKeys.add(k);
+      if (u) usedUrls.add(u);
+      if (!lr) return prev;
+      usedKeys.add(lr.name.toLowerCase());
+      if (lr.html_url) usedUrls.add(lr.html_url.toLowerCase());
+      return {
+        ...prev,
+        homepage: lr.homepage || prev.homepage,
+        pushed_at: lr.pushed_at || prev.pushed_at,
+        language: lr.language || prev.language
+      };
+    });
 
     for (const lr of liveRepos) {
       if (!lr?.name) continue;
       const key = lr.name.toLowerCase();
-      if (hiddenSet.has(key)) continue;
-      const prev = existingMap.get(key);
-      if (prev) {
-        merged.push({
-          ...prev,
-          homepage: lr.homepage || prev.homepage,
-          pushed_at: lr.pushed_at || prev.pushed_at,
-          language: lr.language || prev.language
-        });
-      } else {
-        merged.push({
-          name: lr.name,
-          title: lr.name.replace(/[-_]/g, ' '),
-          role: 'SDE',
-          roles: ['SDE'],
-          featured: false,
-          badge: 'GitHub',
-          summary: lr.description || `Project ${lr.name} written in ${lr.language || 'code'}.`,
-          highlights: [],
-          tags: lr.topics?.length ? lr.topics : [lr.language || 'Code'],
-          language: lr.language || 'Code',
-          html_url: lr.html_url,
-          homepage: lr.homepage,
-          pushed_at: lr.pushed_at
-        });
-      }
+      const url = String(lr.html_url || '').toLowerCase();
+      if (hiddenSet.has(key) || usedKeys.has(key) || (url && usedUrls.has(url))) continue;
+      merged.push({
+        name: lr.name,
+        title: lr.name.replace(/[-_]/g, ' '),
+        role: 'SDE',
+        roles: ['SDE'],
+        featured: false,
+        badge: 'GitHub',
+        summary: lr.description || `Project ${lr.name} written in ${lr.language || 'code'}.`,
+        highlights: [],
+        tags: lr.topics?.length ? lr.topics : [lr.language || 'Code'],
+        language: lr.language || 'Code',
+        html_url: lr.html_url,
+        homepage: lr.homepage,
+        pushed_at: lr.pushed_at
+      });
     }
 
     if (merged.length) state.data.repos = merged;
@@ -614,10 +690,32 @@
     });
   }
 
+  function initScrollSpy() {
+    const links = Array.from(document.querySelectorAll('.site-nav a[href^="#"]'));
+    if (!links.length || typeof IntersectionObserver === 'undefined') return;
+
+    const sections = links
+      .map(link => document.querySelector(link.getAttribute('href')))
+      .filter(Boolean);
+    if (!sections.length) return;
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const id = `#${entry.target.id}`;
+        links.forEach(link => link.classList.toggle('active', link.getAttribute('href') === id));
+      });
+    }, { rootMargin: '-30% 0px -55% 0px', threshold: 0.01 });
+
+    sections.forEach(sec => observer.observe(sec));
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     document.body.classList.add('has-js');
     initTheme();
     initChrome();
+    initScrollSpy();
+    initScrollEnhancements();
     renderFeatured();
     filterExperience();
     renderCredentials();
@@ -626,6 +724,18 @@
     initContact();
     initVisitorCounter();
     handleDeepLinks();
+
+    document.querySelectorAll('[data-jump-role]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const role = btn.dataset.jumpRole || 'All';
+        state.featuredRole = role;
+        document.querySelectorAll('#featuredRolePills .filter-pill').forEach(b => {
+          b.classList.toggle('active', b.dataset.featuredRole === role);
+        });
+        renderFeatured();
+        document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
 
     document.querySelectorAll('#skillTabs .skill-tab').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -674,6 +784,14 @@
 
     document.querySelectorAll('[data-open-doc]').forEach(btn => {
       btn.addEventListener('click', () => openDocModal(btn.dataset.openDoc));
+    });
+
+    document.querySelectorAll('[data-share-doc]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const url = `${window.location.origin}${window.location.pathname}?doc=${encodeURIComponent(btn.dataset.shareDoc)}`;
+        navigator.clipboard?.writeText(url);
+        showToast('Copied direct credential link');
+      });
     });
 
     const projectModal = document.getElementById('projectModal');
