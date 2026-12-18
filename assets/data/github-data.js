@@ -1,4 +1,4 @@
-// Verified GitHub, AICost, Master Resume, and Credential dataset
+// Verified GitHub, Dissertation, Module, and Credential dataset
 window.PORTFOLIO_DATA = {
   "username": "ay2415",
   "name": "Aashrith Sai Yamsani",
@@ -8,9 +8,11 @@ window.PORTFOLIO_DATA = {
   "hidden_repos": [
     "au-final",
     "ay2415",
+    "ay2415.github.io",
     "calculator",
     "countdown-timer",
     "dairy-operations",
+    "deep-learning-project-using-openmv-device",
     "ecommerce-fnb",
     "ehub-",
     "ehubrr",
@@ -48,30 +50,8 @@ window.PORTFOLIO_DATA = {
   },
   "repos": [
     {
-      "languages": {},
-      "total_bytes": 0,
-      "stars": 0,
-      "forks": 0,
-      "html_url": null,
-      "homepage": null,
-      "problem": "Teams adopting multiple LLM providers lack visibility into token spend, request failures, sensitive data exposure in logs, and whether cheaper models actually preserve output quality.",
-      "solution": "Built a Python and SQLite platform ingesting CSV and JSONL AI usage logs with automated PII and API key redaction, central spending and failure analytics, Ollama local LLM benchmarking, and evidence based model recommendations.",
-      "highlights": [
-        "Built an AI usage monitoring pipeline ingesting structured CSV and JSONL usage records across model, provider, workload, token consumption, latency, and cost.",
-        "Developed a centralised analytics engine tracking AI usage, spending patterns, model performance, and request failures across providers and workloads.",
-        "Implemented privacy conscious processing with automatic detection and redaction of email addresses, phone numbers, and API keys before storage.",
-        "Integrated locally hosted LLMs via Ollama to run and compare models using consistent prompts and evaluation datasets.",
-        "Built persistent benchmark tracking in SQLite retaining experiment configurations, predictions, evaluation results, and prompt/dataset versions.",
-        "Prioritises output quality thresholds before cost and performance trade offs, backed by Pytest automated tests across ingestion, redaction, analytics, and benchmarking."
-      ],
-      "metrics": [
-        "CSV & JSONL ingestion",
-        "PII & key redaction",
-        "Ollama benchmarking",
-        "SQLite + Pytest suite"
-      ],
-      "name": "aicost",
-      "title": "AICost: AI Cost Intelligence and Governance Platform",
+      "name": "organiclink",
+      "title": "OrganicLink \u2014 Computer Vision Marketplace and Quality Arbitration Platform",
       "role": "AI & ML",
       "roles": [
         "AI & ML",
@@ -79,18 +59,512 @@ window.PORTFOLIO_DATA = {
         "Data & Analytics"
       ],
       "featured": true,
-      "badge": "AI Governance & FinOps",
-      "summary": "Designed and developed an AI cost intelligence platform to help organisations monitor AI consumption, analyse operational costs, evaluate LLM performance, and identify cost efficient models while maintaining output quality.",
+      "badge": "M.Eng dissertation \u00b7 University of Limerick",
+      "summary": "Irish organic produce marketplace where dispatch and delivery photos are graded by the same model; if quality drops beyond a 10% tolerance, payment is held in-system and the order is flagged for negotiation or dispute.",
+      "problem": "When farms sell organic produce online, buyers cannot inspect freshness prior to delivery, causing disputes over transit variance.",
+      "solution": "Multi-head ResNet-18 (14 produce classes + fresh/defect heads) fused with OpenCV HSV colour metrics at 80:20 weighting, leakage-free splits across 46,867 audited images, two-stage YOLOv8 bulk grading, explicit order state machine, JWT role-based access, QR traceability passports, PDF invoices, and insert-only audit log.",
+      "highlights": [
+        "Multi-head ResNet-18 (14 produce classes + fresh/defect heads) fused with OpenCV HSV colour metrics at 80:20 weighting, served by a singleton PyTorch inference engine: 96.8% product classification and 98.3% quality grading on a held-out test set.",
+        "Audited 46,867 images with perceptual hashing; 16,267 near-duplicates (34.7%) isolated into a grouped train/test split, and a third dataset rejected at 61.8% contamination, so reported accuracy is leakage-free.",
+        "Two-stage YOLOv8 bulk grading (whole-image mismatch pre-check, IoU filtering at 0.5, 0.95 central crop shrinkage, per-item grading), explicit order state machine, JWT role-based access, QR traceability passports, PDF invoices, insert-only audit log."
+      ],
+      "metrics": [
+        "96.8% species accuracy",
+        "98.3% grading accuracy",
+        "46,867 images audited",
+        "10% tolerance hold"
+      ],
+      "tags": [
+        "FastAPI (17 routers)",
+        "React",
+        "TypeScript",
+        "PyTorch",
+        "YOLOv8",
+        "OpenCV",
+        "SQLAlchemy",
+        "PostgreSQL",
+        "Docker",
+        "Azure"
+      ],
+      "language": "Python",
+      "languages": {
+        "Python": 274554,
+        "JavaScript": 221185,
+        "Dockerfile": 911,
+        "HTML": 700,
+        "CSS": 489
+      },
+      "total_bytes": 497839,
+      "stars": 0,
+      "forks": 0,
+      "html_url": "https://github.com/ay2415/organiclink",
+      "homepage": null,
+      "created_at": "2026-07-22T21:45:38Z",
+      "updated_at": "2026-09-15T10:05:02Z",
+      "pushed_at": "2026-11-25T11:27:25Z"
+    },
+    {
+      "name": "sentinel-aml",
+      "title": "SentinelAML \u2014 Multi-Agent AML Triage and Regulatory RAG Platform",
+      "role": "AI & ML",
+      "roles": [
+        "AI & ML",
+        "SDE",
+        "Data & Analytics"
+      ],
+      "featured": true,
+      "badge": "Financial Crime AI \u00b7 Compliance & Verification",
+      "summary": "Calibrated XGBoost and Isolation Forest alert ranking (0.976 PR-AUC, 91.7% recall, 0 false positives at threshold) routing 73.7% of synthetic alerts, paired with hybrid pgvector/BM25 regulatory RAG (0.903 Recall@5) and a verified 5-stage multi-agent investigation workflow (100% task success across 160 alerts).",
+      "problem": "Compliance teams face overwhelming false-positive transaction alerts and require auditable, deterministic policy verification rather than unverified LLM summaries.",
+      "solution": "Built a FastAPI decision platform combining calibrated XGBoost + Isolation Forest triage, hybrid PostgreSQL (pgvector) + BM25 + cross-encoder RAG, a 5-stage verified multi-agent investigation workflow, RBAC, PII redaction, hash-chained audit logs, OpenTelemetry, Prometheus, and Azure deployment manifests.",
+      "highlights": [
+        "Calibrated ML Risk Ranking: Calibrated XGBoost + Isolation Forest triage achieving 0.976 PR-AUC (vs. 0.958 logistic regression baseline) and 91.7% recall with 0 false positives at the selected threshold.",
+        "False-Positive Workload Reduction: Automated risk-tiering policy safely routing 73.7% of synthetic alerts to lighter review queues.",
+        "Hybrid Regulatory RAG Pipeline: PostgreSQL (pgvector) dense embeddings + BM25 sparse search + cross-encoder reranking reaching 0.903 Recall@5 across compliance policies.",
+        "Multi-Agent Investigation & Verification: 5-stage workflow (triage, evidence gathering, policy research, investigation, reporting) achieving 100% task success across 160 held-out workflow alerts with deterministic claim checks and human-in-the-loop approval gates (0 unauthorised actions).",
+        "Enterprise Security, Auditability & Observability: RBAC, multi-tenant isolation, PII redaction, prompt-injection guards, hash-chained immutable audit logs, OpenTelemetry tracing, Prometheus metrics, and Azure manifests."
+      ],
+      "metrics": [
+        "0.976 PR-AUC / 91.7% recall",
+        "73.7% alert workload cut",
+        "0.903 RAG Recall@5",
+        "100% across 160 alerts"
+      ],
+      "tags": [
+        "Python",
+        "XGBoost",
+        "Isolation Forest",
+        "FastAPI",
+        "PostgreSQL (pgvector)",
+        "BM25",
+        "OpenTelemetry",
+        "Prometheus",
+        "Azure"
+      ],
+      "language": "Python",
+      "languages": {
+        "Python": 376572,
+        "Bicep": 8574,
+        "Dockerfile": 1654,
+        "Makefile": 1307
+      },
+      "total_bytes": 388107,
+      "stars": 0,
+      "forks": 0,
+      "html_url": "https://github.com/ay2415/sentinel-aml",
+      "homepage": null,
+      "created_at": "2026-03-04T20:10:15Z",
+      "updated_at": "2026-10-03T16:13:55Z",
+      "pushed_at": "2026-10-03T16:13:51Z"
+    },
+    {
+      "name": "LiveScribe_AI",
+      "title": "LiveScribe AI \u2014 Real-Time Meeting Intelligence",
+      "role": "SDE",
+      "roles": [
+        "AI & ML",
+        "SDE"
+      ],
+      "featured": true,
+      "badge": "GenAI \u00b7 WebSockets \u00b7 Hybrid Audio & RAG",
+      "summary": "Low-latency WebSocket audio streaming to Whisper / Faster-Whisper (320 ms latency, 5.8% WER), pyannote speaker diarisation (91.4% accuracy, up to 6 speakers), FastAPI LLM summarisation (~75% note-taking reduction), and PostgreSQL pgvector RAG (< 180 ms, 0.89 Recall@5) across 25+ concurrent streams.",
+      "problem": "Multi-speaker video calls lose attribution and action items, while manual note-taking across 45-minute meetings slows down execution.",
+      "solution": "Containerised FastAPI WebSocket streaming backend pairing Whisper / Faster-Whisper, VAD + pyannote speaker diarisation, LLM function calling for structured summaries, PostgreSQL (pgvector) semantic RAG, JWT auth, and rate limiting across 25+ concurrent audio streams.",
+      "highlights": [
+        "Real-Time Audio Streaming & Transcription: Low-latency WebSocket pipeline streaming chunked PCM audio to Whisper / Faster-Whisper (320 ms end-to-end latency, 5.8% WER on clean speech).",
+        "Speaker Diarisation & Transcript Structuring: VAD and pyannote speaker diarisation segmenting up to 6 speakers with 91.4% attribution accuracy.",
+        "LLM Summarisation & Action-Item Extraction: FastAPI post-processing pipeline with LLM function calling cutting manual note-taking time by ~75% across 45-minute test sessions.",
+        "Semantic Search & RAG Q&A: PostgreSQL (pgvector) chunked embeddings achieving < 180 ms retrieval latency and 0.89 Recall@5.",
+        "Production API & Concurrency: Docker containerised backend with JWT authentication, async queues, and rate limiting sustaining 25+ concurrent live audio streams without frame drops."
+      ],
+      "metrics": [
+        "320 ms latency / 5.8% WER",
+        "91.4% diarisation (6 speakers)",
+        "< 180 ms RAG / 0.89 Recall@5",
+        "25+ concurrent streams"
+      ],
+      "tags": [
+        "Python",
+        "FastAPI",
+        "WebSockets",
+        "Whisper",
+        "pyannote",
+        "PostgreSQL (pgvector)",
+        "Docker",
+        "JWT"
+      ],
+      "language": "Python",
+      "languages": {
+        "Python": 54297,
+        "JavaScript": 18326,
+        "HTML": 10688
+      },
+      "total_bytes": 83311,
+      "stars": 1,
+      "forks": 0,
+      "html_url": "https://github.com/ay2415/LiveScribe_AI",
+      "homepage": null,
+      "created_at": "2026-05-15T18:28:56Z",
+      "updated_at": "2026-10-04T01:20:23Z",
+      "pushed_at": "2026-06-20T17:01:30Z"
+    },
+    {
+      "name": "smart-ticket-system",
+      "title": "Smart Support Ticket Triage \u2014 DistilBERT Prioritisation",
+      "role": "AI & ML",
+      "roles": [
+        "AI & ML",
+        "SDE",
+        "Data & Analytics"
+      ],
+      "featured": true,
+      "badge": "NLP \u00b7 AWS deployment",
+      "summary": "Ticket prioritisation combining model prediction with sentiment, urgency and ticket age.",
+      "problem": "Support teams lose hours manually reading incoming tickets, leaving critical incidents delayed.",
+      "solution": "DistilBERT fine-tuned on 8,000 records filtered from 30,000 with SHAP explanations, deployed across seven AWS services: Lambda, API Gateway, SageMaker, DynamoDB, S3, CloudWatch and SAM, with CI/CD.",
+      "highlights": [
+        "DistilBERT fine-tuned on 8,000 records filtered from 30,000, 83% accuracy, results in under five seconds, 100+ requests per minute, SHAP explanations.",
+        "Deployed across seven AWS services: Lambda, API Gateway, SageMaker, DynamoDB, S3, CloudWatch and SAM, with CI/CD."
+      ],
+      "metrics": [
+        "83% accuracy",
+        "Under 5s inference",
+        "100+ req/min",
+        "7 AWS services"
+      ],
+      "tags": [
+        "Python",
+        "DistilBERT",
+        "Hugging Face",
+        "AWS",
+        "SHAP"
+      ],
+      "language": "Python",
+      "languages": {
+        "Python": 9212
+      },
+      "total_bytes": 9212,
+      "stars": 0,
+      "forks": 0,
+      "html_url": "https://github.com/ay2415/smart-ticket-system",
+      "homepage": null,
+      "created_at": "2026-01-17T11:24:55Z",
+      "updated_at": "2026-05-24T17:57:30Z",
+      "pushed_at": "2026-05-24T17:57:25Z"
+    },
+    {
+      "name": "aws-serverless-ticket-classifier",
+      "title": "Serverless Ticket Classification API on AWS",
+      "role": "AI & ML",
+      "roles": [
+        "AI & ML",
+        "SDE",
+        "Data & Analytics"
+      ],
+      "featured": true,
+      "badge": "Serverless NLP \u00b7 Five ticket categories",
+      "summary": "Serverless text classification microservice routing support tickets into five categories: account access, billing, technical issue, refund and feature request.",
+      "problem": "Support teams need automated ticket category routing without running dedicated always-on servers.",
+      "solution": "TF-IDF + Logistic Regression pipeline trained in Python, tuning experiments in Amazon SageMaker Notebook, model artefact stored in Amazon S3, with Amazon API Gateway POST /predict invoking AWS Lambda governed by IAM roles.",
+      "highlights": [
+        "Routes support tickets into account access, billing, technical issue, refund and feature request categories.",
+        "TF-IDF + Logistic Regression pipeline trained in Python, tuning experiments in Amazon SageMaker Notebook, model artefact stored in Amazon S3.",
+        "Amazon API Gateway POST /predict endpoint invoking AWS Lambda, returning predicted label with confidence score; IAM roles govern access between services.",
+        "Validated with Postman JSON requests; month-to-date AWS cost about $2.16 at proof-of-concept scale."
+      ],
+      "metrics": [
+        "5 ticket categories",
+        "~$2.16/mo AWS cost",
+        "SageMaker + S3",
+        "API Gateway + Lambda"
+      ],
+      "tags": [
+        "Python",
+        "scikit-learn",
+        "AWS Lambda",
+        "API Gateway",
+        "S3",
+        "SageMaker",
+        "IAM"
+      ],
+      "language": "Python",
+      "languages": {},
+      "total_bytes": 0,
+      "stars": 0,
+      "forks": 0,
+      "html_url": null,
+      "homepage": null
+    },
+    {
+      "name": "edge-ai-face-mask-detection",
+      "title": "Edge-AI Face Mask Detection System",
+      "role": "Embedded & Edge",
+      "roles": [
+        "Embedded & Edge",
+        "AI & ML",
+        "SDE"
+      ],
+      "featured": true,
+      "badge": "Group project, 5 members \u00b7 21% role (model design)",
+      "summary": "Offline embedded vision on OpenMV IMXRT1060: Haar Cascade face detection gating an int8 TensorFlow Lite classifier, alerting only above 80% confidence.",
+      "problem": "Real-time compliance detection requires offline embedded execution without streaming continuous camera feeds to cloud servers.",
+      "solution": "Designed and trained the int8 TensorFlow Lite model in Edge Impulse (21% contribution in 5-member group project), gated behind Haar Cascade detection with Flask and sub-second Telegram alerting.",
+      "highlights": [
+        "Group project, 5 members; my role: model design and Edge Impulse training (21% contribution).",
+        "91.2% validation accuracy, 78.57% held-out test accuracy, weighted F1 0.88, ROC-AUC 0.88.",
+        "45\u201347 FPS idle, 12\u201321 FPS active detection, sub-second Telegram alerts via Flask server (6.4\u20137.5 KB JPEG frames), 0 false-positive alerts in testing."
+      ],
+      "metrics": [
+        "78.57% test accuracy",
+        "91.2% val accuracy",
+        "F1 & ROC-AUC 0.88",
+        "0 false-positive alerts"
+      ],
+      "tags": [
+        "TensorFlow Lite (int8)",
+        "Edge Impulse",
+        "MicroPython",
+        "OpenMV IMXRT1060",
+        "Flask"
+      ],
+      "language": "Python",
+      "languages": {},
+      "total_bytes": 0,
+      "stars": 0,
+      "forks": 0,
+      "html_url": "https://github.com/ay2415/Deep-Learning-Project-Using-OpenMV-Device",
+      "homepage": null
+    },
+    {
+      "languages": {},
+      "total_bytes": 0,
+      "stars": 0,
+      "forks": 0,
+      "html_url": null,
+      "homepage": null,
+      "problem": "",
+      "solution": "",
+      "highlights": [],
+      "metrics": [
+        "4+ models",
+        "50+ concurrent requests",
+        "Latency down 35%",
+        "RAM down 25%"
+      ],
+      "name": "edgeai-orchestrator",
+      "title": "EdgeAI Orchestrator: Model Deployment Service",
+      "role": "SDE",
+      "roles": [
+        "SDE",
+        "AI & ML"
+      ],
+      "featured": false,
+      "badge": "MLOps & Serving",
+      "summary": "Model deployment service built with FastAPI, Docker, ONNX Runtime, and Ollama serving 4+ models across 50+ concurrent requests with latency down 35% and RAM down 25%.",
+      "tags": [
+        "Python",
+        "FastAPI",
+        "Docker",
+        "ONNX Runtime",
+        "Ollama",
+        "Linux"
+      ],
+      "language": "Python",
+      "pushed_at": "2026-06-01T00:00:00Z"
+    },
+    {
+      "name": "FinTech_Risk_Dashboard",
+      "title": "FinTech Risk and Fraud Detection Dashboard",
+      "role": "Data & Analytics",
+      "roles": [
+        "Data & Analytics",
+        "AI & ML"
+      ],
+      "featured": false,
+      "badge": "Data Analytics \u00b7 6.3M Transactions",
+      "summary": "About 6.3 million PaySim transactions scored with Random Forest and XGBoost reaching 0.89 ROC-AUC, 86% recall, under 300 ms scoring, and 5 risk tiers.",
+      "problem": "Large transaction logs make it difficult for analysts to spot genuine fraud patterns or separate technical sync glitches from suspicious behaviour.",
+      "solution": "Cleaned and clustered 6.3 million records across transfer, cash out, payment, and debit channels, tuned a Random Forest model on precision, recall, and AUC, and built an interactive Plotly and Streamlit risk simulator.",
+      "highlights": [
+        "Cleaned and profiled 6.3 million PaySim financial transactions using Python, Pandas, SQL, and K Means clustering.",
+        "Tuned a Random Forest fraud classifier for imbalanced data, evaluating with precision, recall, and AUC rather than raw accuracy.",
+        "Built feature importance charts so non technical stakeholders can follow what drives each prediction.",
+        "Created a custom transaction risk simulator backed by twelve behavioural test functions."
+      ],
+      "metrics": [
+        "6.3M transactions",
+        "0.89 ROC-AUC",
+        "86% recall",
+        "Under 300 ms scoring"
+      ],
+      "tags": [
+        "Python",
+        "Pandas",
+        "scikit-learn",
+        "XGBoost",
+        "Plotly",
+        "Streamlit"
+      ],
+      "language": "Python",
+      "languages": {
+        "Python": 69713
+      },
+      "total_bytes": 69713,
+      "stars": 0,
+      "forks": 0,
+      "html_url": "https://github.com/ay2415/FinTech_Risk_Dashboard",
+      "homepage": null,
+      "created_at": "2026-04-05T21:56:32Z",
+      "updated_at": "2026-09-13T13:38:19Z",
+      "pushed_at": "2026-09-13T13:38:16Z"
+    },
+    {
+      "name": "netmind-ai",
+      "title": "NetMind AI: Multi-Agent LangGraph System",
+      "role": "AI & ML",
+      "roles": [
+        "AI & ML",
+        "SDE"
+      ],
+      "featured": false,
+      "badge": "LangGraph \u00b7 Multi-Agent",
+      "summary": "4-agent LangGraph system tested across 20+ scenarios, 1,000+ events, and 100+ automated runbooks.",
+      "problem": "",
+      "solution": "",
+      "highlights": [
+        "Designed a 4-agent LangGraph system handling 20+ scenarios, 1,000+ events, and 100+ runbooks."
+      ],
+      "metrics": [
+        "4-agent LangGraph",
+        "20+ scenarios",
+        "1,000+ events",
+        "100+ runbooks"
+      ],
+      "tags": [
+        "Python",
+        "LangGraph",
+        "LLMs"
+      ],
+      "language": "Python",
+      "languages": {},
+      "total_bytes": 0,
+      "stars": 0,
+      "forks": 0,
+      "html_url": null,
+      "homepage": null,
+      "pushed_at": "2026-04-20T00:00:00Z"
+    },
+    {
+      "languages": {},
+      "total_bytes": 0,
+      "stars": 0,
+      "forks": 0,
+      "html_url": null,
+      "homepage": null,
+      "problem": "",
+      "solution": "",
+      "highlights": [],
+      "metrics": [
+        "5 stages",
+        "30+ MLflow runs",
+        "DVC versioning",
+        "CI/CD under 4 min"
+      ],
+      "name": "end-to-end-mlops-pipeline",
+      "title": "MLOps Pipeline: Automated Training and Serving",
+      "role": "AI & ML",
+      "roles": [
+        "AI & ML",
+        "SDE"
+      ],
+      "featured": false,
+      "badge": "MLflow \u00b7 DVC \u00b7 CI/CD",
+      "summary": "Five stage automated ML pipeline with 30+ MLflow runs, DVC dataset versioning, and CI/CD completing in under four minutes.",
+      "tags": [
+        "Python",
+        "MLflow",
+        "DVC",
+        "Docker",
+        "FastAPI",
+        "GitHub Actions"
+      ],
+      "language": "Python",
+      "pushed_at": "2026-05-01T00:00:00Z"
+    },
+    {
+      "languages": {},
+      "total_bytes": 0,
+      "stars": 0,
+      "forks": 0,
+      "html_url": null,
+      "homepage": null,
+      "problem": "Teams adopting multiple LLM providers lack visibility into token spend and sensitive PII or API-key exposure before usage logs are stored.",
+      "solution": "Built a Python and SQLite toolkit integrating locally hosted models via Ollama, with automatic PII and API-key redaction before persistence and repeatable local model benchmarking.",
+      "highlights": [
+        "Monitors LLM operational costs and usage across workloads using Python and SQLite.",
+        "Detects and redacts PII and API keys automatically prior to database storage.",
+        "Benchmarks locally hosted models via Ollama on consistent prompts."
+      ],
+      "metrics": [],
+      "name": "aicost",
+      "title": "AICost: LLM Cost and Governance Toolkit",
+      "role": "AI & ML",
+      "roles": [
+        "AI & ML",
+        "SDE",
+        "Data & Analytics"
+      ],
+      "featured": false,
+      "badge": "AI Governance",
+      "summary": "LLM cost and governance toolkit built in Python with SQLite and Ollama featuring PII and API-key redaction before storage and local model benchmarking.",
       "tags": [
         "Python",
         "SQLite",
-        "Ollama",
-        "REST APIs",
-        "Pytest",
-        "Git"
+        "Ollama"
       ],
       "language": "Python",
       "pushed_at": "2026-12-10T00:00:00Z"
+    },
+    {
+      "name": "AI-powered-Audio-Able-Insight-to-Support-Blind",
+      "title": "Audible Sight: Assistive-Vision Wearable (Application 202341067746)",
+      "role": "Embedded & Edge",
+      "roles": [
+        "Embedded & Edge",
+        "AI & ML"
+      ],
+      "featured": false,
+      "badge": "Patent Co-Inventor (2023)",
+      "summary": "Assistive-vision wearable (YOLOv7 + gTTS); co-inventor (one of four named inventors) on Indian patent application 202341067746.",
+      "problem": "Assistive navigation requires offline camera-to-audio alerts without cloud connectivity.",
+      "solution": "Built a YOLOv7 + gTTS assistive-vision pipeline documented in Indian patent application 202341067746 (filed 10 October 2023, published 24 November 2023, applicant MLR Institute of Technology).",
+      "highlights": [
+        "One of four named co-inventors on Indian patent application 202341067746 (filed 10 October 2023, published 24 November 2023).",
+        "Combines YOLOv7 object detection with gTTS spoken alerts."
+      ],
+      "metrics": [
+        "App 202341067746",
+        "YOLOv7 + gTTS",
+        "1 of 4 co-inventors"
+      ],
+      "tags": [
+        "Python",
+        "YOLOv7",
+        "gTTS",
+        "Edge AI"
+      ],
+      "language": "Python",
+      "languages": {
+        "Python": 4314
+      },
+      "total_bytes": 4314,
+      "stars": 0,
+      "forks": 0,
+      "html_url": "https://github.com/ay2415/AI-powered-Audio-Able-Insight-to-Support-Blind",
+      "homepage": "assets/docs/audible-sight-patent-application-202341067746.pdf",
+      "created_at": "2024-09-23T02:19:08Z",
+      "updated_at": "2026-04-24T05:40:25Z",
+      "pushed_at": "2026-04-24T05:40:21Z"
     },
     {
       "languages": {},
@@ -107,10 +581,8 @@ window.PORTFOLIO_DATA = {
         "Summarised clear findings and practical retention recommendations for business stakeholders."
       ],
       "metrics": [
-        "50,000+ records",
-        "SQL + Pandas EDA",
-        "Power BI filters",
-        "Retention insights"
+        "50k records",
+        "Power BI"
       ],
       "name": "customer-churn-intelligence",
       "title": "Customer Churn Intelligence Dashboard",
@@ -118,9 +590,9 @@ window.PORTFOLIO_DATA = {
       "roles": [
         "Data & Analytics"
       ],
-      "featured": true,
-      "badge": "Data Analyst \u00b7 50,000+ Records",
-      "summary": "Exploratory data analysis across more than 50,000 customer records using SQL, Python, and Power BI to uncover churn drivers such as contract type, monthly charges, and tenure for retention teams.",
+      "featured": false,
+      "badge": "Data Analytics \u00b7 50k records",
+      "summary": "Customer churn exploration across 50,000 records using SQL, Python, and Power BI dashboards.",
       "tags": [
         "SQL",
         "Python",
@@ -141,7 +613,10 @@ window.PORTFOLIO_DATA = {
       "problem": "",
       "solution": "",
       "highlights": [],
-      "metrics": [],
+      "metrics": [
+        "100k transactions",
+        "RFM segmentation"
+      ],
       "name": "retail-sales-customer-insights",
       "title": "Retail Sales and Customer Insights Platform",
       "role": "Data & Analytics",
@@ -149,276 +624,49 @@ window.PORTFOLIO_DATA = {
         "Data & Analytics"
       ],
       "featured": false,
-      "badge": "Data Analyst \u00b7 Power BI",
-      "summary": "Analysed sales data in SQL and Python to measure repeat customer revenue share, cleaned transaction logs, segmented buyers into three behavioural groups, and built a regional Power BI sales dashboard.",
+      "badge": "Data Analytics \u00b7 100k transactions",
+      "summary": "RFM customer segmentation and sales analytics across 100,000 transactions using SQL, Python, and Power BI.",
       "tags": [
         "SQL",
         "Python",
         "Pandas",
-        "Power BI"
+        "Power BI",
+        "RFM"
       ],
       "language": "SQL & Power BI",
       "pushed_at": "2026-03-15T00:00:00Z"
     },
     {
-      "languages": {},
-      "total_bytes": 0,
-      "stars": 0,
-      "forks": 0,
-      "html_url": null,
-      "homepage": null,
-      "problem": "",
-      "solution": "",
-      "highlights": [],
-      "metrics": [],
-      "name": "edgeai-orchestrator",
-      "title": "EdgeAI Orchestrator: Model Deployment Platform",
-      "role": "SDE",
-      "roles": [
-        "SDE",
-        "AI & ML"
-      ],
-      "featured": false,
-      "badge": "MLOps & Serving",
-      "summary": "A Dockerized FastAPI model serving platform with versioning, health checks, and async WebSocket inference, benchmarking latency, memory, and CPU load across ONNX Runtime and Ollama.",
-      "tags": [
-        "Python",
-        "FastAPI",
-        "Docker",
-        "ONNX Runtime",
-        "Ollama",
-        "Linux"
-      ],
-      "language": "Python",
-      "pushed_at": "2026-06-01T00:00:00Z"
-    },
-    {
-      "languages": {},
-      "total_bytes": 0,
-      "stars": 0,
-      "forks": 0,
-      "html_url": null,
-      "homepage": null,
-      "problem": "",
-      "solution": "",
-      "highlights": [],
-      "metrics": [],
-      "name": "end-to-end-mlops-pipeline",
-      "title": "Automated MLOps Training and Serving Pipeline",
-      "role": "AI & ML",
-      "roles": [
-        "AI & ML",
-        "SDE"
-      ],
-      "featured": false,
-      "badge": "MLflow \u00b7 DVC \u00b7 CI/CD",
-      "summary": "Automated machine learning lifecycle combining data validation, MLflow experiment tracking, DVC dataset versioning, automated retraining, and Dockerized FastAPI serving via GitHub Actions.",
-      "tags": [
-        "Python",
-        "MLflow",
-        "DVC",
-        "Docker",
-        "FastAPI",
-        "GitHub Actions"
-      ],
-      "language": "Python",
-      "pushed_at": "2026-05-01T00:00:00Z"
-    },
-    {
-      "name": "sentinel-aml",
-      "title": "SentinelAML: Financial Crime Alert Assistant",
-      "role": "AI & ML",
-      "roles": [
-        "AI & ML",
-        "SDE",
-        "Data & Analytics"
-      ],
-      "featured": false,
-      "badge": "FinTech & Compliance",
-      "summary": "A decision support platform for financial crime teams that ranks money laundering alerts with XGBoost and Isolation Forest, retrieves policy docs via pgvector and BM25 search, and verifies drafted narratives deterministically.",
-      "problem": "Traditional compliance rules produce heavy false positives, delaying review of genuine financial crime alerts.",
-      "solution": "Built a FastAPI and Streamlit platform pairing ML risk ranking with hybrid RAG policy lookup, deterministic number checking, and tamper evident audit logs using Docker and Azure Bicep.",
-      "highlights": [
-        "Combines calibrated XGBoost and Isolation Forest scores to rank risky alerts first.",
-        "Searches compliance policy documents with pgvector and BM25 hybrid retrieval.",
-        "Verifies every numeric claim deterministically before human analyst approval."
-      ],
-      "metrics": [],
-      "tags": [
-        "Python",
-        "XGBoost",
-        "FastAPI",
-        "PostgreSQL",
-        "pgvector",
-        "Docker",
-        "Streamlit"
-      ],
-      "language": "Python",
-      "languages": {
-        "Python": 376572,
-        "Bicep": 8574,
-        "Dockerfile": 1654,
-        "Makefile": 1307
-      },
-      "total_bytes": 388107,
-      "stars": 0,
-      "forks": 0,
-      "html_url": "https://github.com/ay2415/sentinel-aml",
-      "homepage": null,
-      "created_at": "2026-09-20T10:30:13Z",
-      "updated_at": "2026-10-13T15:28:15Z",
-      "pushed_at": "2026-10-13T15:28:07Z"
-    },
-    {
-      "name": "LiveScribe_AI",
-      "title": "LiveScribe AI: Live Meeting Intelligence",
-      "role": "SDE",
-      "roles": [
-        "SDE",
-        "AI & ML"
-      ],
-      "featured": true,
-      "badge": "Real Time GenAI \u00b7 WebSockets",
-      "summary": "A Google Meet assistant that captures live call audio via a Chrome extension, transcribes over WebSockets in under five seconds, extracts summaries and action items, and lets users search past meetings in ChromaDB.",
-      "problem": "Teams lose track of decisions across back to back video calls and waste time searching through old recordings.",
-      "solution": "Built a Chrome extension streaming tab audio to an asynchronous FastAPI WebSocket backend with Deepgram transcription, OpenAI and Ollama summarisation, SQLite session logs, and ChromaDB vector search.",
-      "highlights": [
-        "Engineered concurrent WebSocket audio streaming keeping processing under five seconds across active users.",
-        "Built a ChromaDB retrieval pipeline using Sentence Transformers so users can ask questions over past meetings.",
-        "Automated rolling meeting summaries, minutes of meeting, topic detection, and action item extraction.",
-        "Structured cleanly into ingestion, embedding, retrieval, and generation modules with a Streamlit UI."
-      ],
-      "metrics": [
-        "Under 5s latency",
-        "Chrome Web Audio API",
-        "ChromaDB RAG search",
-        "Concurrent WebSockets"
-      ],
-      "tags": [
-        "Python",
-        "FastAPI",
-        "WebSockets",
-        "Chrome Extension",
-        "ChromaDB",
-        "Deepgram",
-        "Streamlit"
-      ],
-      "language": "Python",
-      "languages": {
-        "Python": 54297,
-        "JavaScript": 18326,
-        "HTML": 10688
-      },
-      "total_bytes": 83311,
-      "stars": 1,
-      "forks": 0,
-      "html_url": "https://github.com/ay2415/LiveScribe_AI",
-      "homepage": null,
-      "created_at": "2026-05-15T18:28:56Z",
-      "updated_at": "2026-10-04T01:20:23Z",
-      "pushed_at": "2026-06-20T17:01:30Z"
-    },
-    {
-      "name": "organiclink",
-      "title": "OrganicLink: Full Stack Computer Vision Marketplace & Quality Arbitration Platform",
-      "role": "AI & ML",
-      "roles": [
-        "AI & ML",
-        "SDE",
-        "Data & Analytics"
-      ],
-      "featured": true,
-      "badge": "M.Eng Capstone Thesis · University of Limerick",
-      "summary": "Built a complete Irish organic produce marketplace featuring a multi head ResNet18 and YOLOv8 grading pipeline and a dual inspection variance protocol that holds escrow payments on transit quality drops (>10%).",
-      "problem": "When farms sell organic produce online, buyers cannot inspect freshness prior to delivery, causing disputes over transit bruising, quality variance, and unfair escrow settlements.",
-      "solution": "Engineered a singleton PyTorch inference service combining shared ResNet18 multi head classification with OpenCV HSV colourimetry (80:20 weighting), perceptual hash deduplication across 46,867 images, YOLOv8 bulk tray detection, and an explicit FastAPI and PostgreSQL order lifecycle state machine.",
-      "highlights": [
-        "Multi Head & Hybrid Vision Engine: Engineered a singleton PyTorch inference service combining a shared ResNet18 backbone (14 produce species plus binary fresh or defect heads) with OpenCV HSV colourimetry (80:20 weighting), achieving 96.8% product classification accuracy and 98.3% quality grading accuracy on a held out test set.",
-        "Leakage Free Dataset Curation: Audited 46,867 images using perceptual hashing and Hamming distance, isolating 16,267 near duplicates (34.7%) into a grouped train and test split and rejecting a third dataset with 61.8% contamination.",
-        "Two Stage Bulk Detection & Backend State Machine: Built a YOLOv8 bulk grading pipeline with IoU filtering (0.50), 95% central bounding box shrinkage, whole image mismatch pre checks, JWT role based access, QR traceability passports, and an explicit order lifecycle state machine in FastAPI and PostgreSQL.",
-        "Dual Inspection Escrow Arbitration: Compares farm dispatch and buyer delivery grades automatically, holding escrow payment whenever transit quality variance exceeds 10%."
-      ],
-      "metrics": [
-        "96.8% species accuracy",
-        "98.3% grading accuracy",
-        "46,867 images audited",
-        ">10% escrow hold"
-      ],
-      "tags": [
-        "FastAPI",
-        "React",
-        "PyTorch",
-        "ResNet18",
-        "YOLOv8",
-        "OpenCV",
-        "SQLAlchemy",
-        "PostgreSQL",
-        "Docker"
-      ],
-      "language": "Python",
-      "languages": {
-        "Python": 274554,
-        "JavaScript": 221185,
-        "Dockerfile": 911,
-        "HTML": 700,
-        "CSS": 489
-      },
-      "total_bytes": 497839,
-      "stars": 0,
-      "forks": 0,
-      "html_url": "https://github.com/ay2415/organiclink",
-      "homepage": null,
-      "created_at": "2026-07-22T21:45:38Z",
-      "updated_at": "2026-09-15T10:05:02Z",
-      "pushed_at": "2026-11-25T11:27:25Z"
-    },
-    {
-      "name": "FinTech_Risk_Dashboard",
-      "title": "FinTech Risk and Fraud Detection Dashboard",
+      "name": "dairy-processing-forecaster",
+      "title": "Dairy Processing Demand Forecaster",
       "role": "Data & Analytics",
       "roles": [
         "Data & Analytics",
         "AI & ML"
       ],
-      "featured": true,
-      "badge": "Data Analytics \u00b7 6.3M Transactions",
-      "summary": "A fraud analytics and risk monitoring dashboard over 6.3 million PaySim transactions. Segments customer behaviour with K Means clustering, surfaces ledger anomalies, and runs an imbalanced Random Forest classifier with a live simulator.",
-      "problem": "Large transaction logs make it difficult for analysts to spot genuine fraud patterns or separate technical sync glitches from suspicious behaviour.",
-      "solution": "Cleaned and clustered 6.3 million records across transfer, cash out, payment, and debit channels, tuned a Random Forest model on precision, recall, and AUC, and built an interactive Plotly and Streamlit risk simulator.",
-      "highlights": [
-        "Cleaned and profiled 6.3 million PaySim financial transactions using Python, Pandas, SQL, and K Means clustering.",
-        "Tuned a Random Forest fraud classifier for imbalanced data, evaluating with precision, recall, and AUC rather than raw accuracy.",
-        "Built feature importance charts so non technical stakeholders can follow what drives each prediction.",
-        "Created a custom transaction risk simulator backed by twelve behavioural test functions."
-      ],
+      "featured": false,
+      "badge": "XGBoost Forecasting",
+      "summary": "XGBoost forecaster for dairy processing achieving 6% MAPE.",
+      "problem": "",
+      "solution": "",
+      "highlights": [],
       "metrics": [
-        "6.3M transactions",
-        "K Means profiling",
-        "12 behavioural tests",
-        "Live risk simulator"
+        "XGBoost",
+        "6% MAPE"
       ],
       "tags": [
         "Python",
-        "Pandas",
-        "Scikit Learn",
         "XGBoost",
-        "K Means",
-        "SQL",
-        "Plotly",
-        "Streamlit"
+        "Pandas"
       ],
       "language": "Python",
-      "languages": {
-        "Python": 69713
-      },
-      "total_bytes": 69713,
+      "languages": {},
+      "total_bytes": 0,
       "stars": 0,
       "forks": 0,
-      "html_url": "https://github.com/ay2415/FinTech_Risk_Dashboard",
+      "html_url": null,
       "homepage": null,
-      "created_at": "2026-04-05T21:56:32Z",
-      "updated_at": "2026-09-13T13:38:19Z",
-      "pushed_at": "2026-09-13T13:38:16Z"
+      "pushed_at": "2026-03-10T00:00:00Z"
     },
     {
       "name": "FreshGrade",
@@ -493,183 +741,6 @@ window.PORTFOLIO_DATA = {
       "created_at": "2026-07-21T21:52:56Z",
       "updated_at": "2026-07-21T22:05:19Z",
       "pushed_at": "2026-08-15T18:17:59Z"
-    },
-    {
-      "name": "aws-serverless-ticket-classifier",
-      "title": "Serverless NLP Ticket Classification API on AWS",
-      "role": "AI & ML",
-      "roles": [
-        "AI & ML",
-        "SDE",
-        "Data & Analytics"
-      ],
-      "featured": true,
-      "badge": "AWS Serverless · Ireland Region",
-      "summary": "Deployed a low latency serverless text classification microservice in the AWS Ireland region to automate customer support routing across five ticket categories at 35 ms complete API response time.",
-      "problem": "Manual helpdesk triage delays routing across support queues, whereas always on cloud servers inflate hosting cost for lightweight NLP workloads.",
-      "solution": "Built a Scikit Learn TF IDF and Logistic Regression pipeline tuned via GridSearchCV in Amazon SageMaker Notebook, serialised model artefacts to Amazon S3, and deployed AWS Lambda behind Amazon API Gateway with least privilege IAM execution roles.",
-      "highlights": [
-        "ML Training & Tuning: Built a Scikit Learn NLP pipeline (TF IDF vectorisation plus Logistic Regression), tuned hyperparameters via GridSearchCV in Amazon SageMaker Notebook, and serialised model artefacts (model.joblib) to Amazon S3.",
-        "Serverless API & Least Privilege Security: Integrated AWS Lambda (with custom NumPy, SciPy, and Scikit Learn layers) behind an Amazon API Gateway POST /predict endpoint, governed by least privilege AWS IAM execution roles.",
-        "Verified Latency & Cost Efficiency: Validated live JSON inference via Postman (35 ms complete API response time) while keeping total cloud infrastructure spend at $2.16/month in the AWS Ireland region."
-      ],
-      "metrics": [
-        "35 ms API latency",
-        "$2.16/month cloud cost",
-        "5 ticket categories",
-        "AWS Ireland region"
-      ],
-      "tags": [
-        "Python",
-        "Scikit Learn",
-        "AWS Lambda",
-        "Amazon API Gateway",
-        "Amazon S3",
-        "Amazon SageMaker",
-        "AWS IAM"
-      ],
-      "language": "Python",
-      "languages": {},
-      "total_bytes": 0,
-      "stars": 0,
-      "forks": 0,
-      "html_url": null,
-      "homepage": null
-    },
-    {
-      "name": "edge-ai-face-mask-detection",
-      "title": "Edge AI Face Mask Compliance System (OpenMV IMXRT1060)",
-      "role": "Embedded & Edge",
-      "roles": [
-        "Embedded & Edge",
-        "AI & ML",
-        "SDE"
-      ],
-      "featured": true,
-      "badge": "EE6008 Team · 21% Core ML Ownership",
-      "summary": "Co developed an offline capable embedded computer vision system running quantised int8 TensorFlow Lite inference on an ARM Cortex M7 microcontroller with sub second alerting.",
-      "problem": "Streaming video continuously to cloud servers introduces bandwidth load, privacy concerns, and notification lag for local compliance monitoring.",
-      "solution": "Owned 21% of the five person EE6008 module team delivery covering Edge Impulse model design, training, and int8 quantisation, paired with conditional Haar Cascade face gating and WiFi alerts to Flask and Telegram.",
-      "highlights": [
-        "Model Design & Quantisation (Core Ownership, 21% of 5 person team): Designed, trained, and tuned a binary int8 quantised TensorFlow Lite classifier in Edge Impulse, achieving 91.2% validation accuracy and 0.88 weighted F1 / 0.88 ROC AUC on an unseen held out test set while cutting model footprint by roughly 75%.",
-        "Conditional Edge Pipeline: Gated TFLite classification behind a ROM based Haar Cascade face detector (240x160 HQVGA greyscale), sustaining 45 to 47 FPS in idle mode and 12 to 21 FPS during active face classification.",
-        "Confidence Gating & Alerting: Enforced an 80% confidence threshold and 5 second cooldown (producing 0 false positive alerts in live testing), transmitting 6.4 to 7.5 KB JPEG frames over WiFi to a Flask server and Telegram bot in under 1 second."
-      ],
-      "metrics": [
-        "91.2% val accuracy",
-        "0.88 F1 & ROC AUC",
-        "~75% footprint cut",
-        "0 false positive alerts"
-      ],
-      "tags": [
-        "TensorFlow Lite (int8)",
-        "Edge Impulse",
-        "MicroPython",
-        "OpenMV IMXRT1060",
-        "Flask",
-        "REST APIs"
-      ],
-      "language": "Python",
-      "languages": {},
-      "total_bytes": 0,
-      "stars": 0,
-      "forks": 0,
-      "html_url": null,
-      "homepage": null
-    },
-    {
-      "name": "smart-ticket-system",
-      "title": "Smart Support Ticket Triage on AWS",
-      "role": "AI & ML",
-      "roles": [
-        "AI & ML",
-        "SDE",
-        "Data & Analytics"
-      ],
-      "featured": true,
-      "badge": "NLP & Cloud \u00b7 7 AWS Services",
-      "summary": "An automated helpdesk triage system deployed across seven AWS services. Fine tunes DistilBERT on about 8,000 English support tickets (~83% accuracy) and scores urgency, sentiment, and ticket age in under five seconds.",
-      "problem": "Support teams lose hours manually reading incoming tickets, leaving critical outages stuck behind routine questions.",
-      "solution": "Filtered 8,000 English tickets from a 30,000 record corpus to fine tune DistilBERT, built a priority scoring engine, and deployed across SageMaker, Lambda, API Gateway, S3, DynamoDB, EC2, and CloudWatch with a Streamlit dashboard.",
-      "highlights": [
-        "Reached about 83% accuracy classifying Low, Medium, and High urgency, performing strongest on critical high urgency tickets.",
-        "Replaced manual sorting with an automated priority score returned in under five seconds.",
-        "Connected SageMaker, Lambda, API Gateway, S3, DynamoDB, EC2, and CloudWatch with a CI/CD release pipeline.",
-        "Built a Streamlit dashboard showing live ticket predictions and feature importance explanations."
-      ],
-      "metrics": [
-        "~83% urgency accuracy",
-        "Under 5s decision time",
-        "7 AWS services",
-        "30,000 ticket corpus"
-      ],
-      "tags": [
-        "Python",
-        "DistilBERT",
-        "FastAPI",
-        "AWS SageMaker",
-        "Lambda",
-        "DynamoDB",
-        "Streamlit"
-      ],
-      "language": "Python",
-      "languages": {
-        "Python": 9212
-      },
-      "total_bytes": 9212,
-      "stars": 0,
-      "forks": 0,
-      "html_url": "https://github.com/ay2415/smart-ticket-system",
-      "homepage": null,
-      "created_at": "2026-01-17T11:24:55Z",
-      "updated_at": "2026-05-24T17:57:30Z",
-      "pushed_at": "2026-05-24T17:57:25Z"
-    },
-    {
-      "name": "AI-powered-Audio-Able-Insight-to-Support-Blind",
-      "title": "Audible Sight: Wearable Aid for Visually Impaired",
-      "role": "Embedded & Edge",
-      "roles": [
-        "Embedded & Edge",
-        "AI & ML"
-      ],
-      "featured": true,
-      "badge": "Patent Filed (2023)",
-      "summary": "An offline wearable camera assistant that detects nearby objects at 10 to 20 FPS on Raspberry Pi and speaks distance warnings aloud, helping visually impaired users navigate safely without internet access.",
-      "problem": "Cloud based assistive apps fail where mobile signal drops and introduce unsafe delays when walking.",
-      "solution": "Co invented an offline camera to audio pipeline combining YOLOv9 object detection, OpenCV processing, confidence filtering, and text to speech tuned for Raspberry Pi hardware.",
-      "highlights": [
-        "Co inventor (four co inventors) on the 2023 Audible Sight patent filing covering the camera to audio architecture.",
-        "Runs completely offline at 10 to 20 FPS on Raspberry Pi with zero network dependency.",
-        "Added confidence threshold filtering before audio output to cut false positive spoken alerts.",
-        "Balanced detection accuracy against real time throughput for embedded hardware constraints."
-      ],
-      "metrics": [
-        "2023 Patent Filing",
-        "10 to 20 FPS offline",
-        "Zero cloud required",
-        "Raspberry Pi"
-      ],
-      "tags": [
-        "Python",
-        "YOLOv9",
-        "OpenCV",
-        "Raspberry Pi",
-        "Text to Speech",
-        "Edge AI"
-      ],
-      "language": "Python",
-      "languages": {
-        "Python": 4314
-      },
-      "total_bytes": 4314,
-      "stars": 0,
-      "forks": 0,
-      "html_url": "https://github.com/ay2415/AI-powered-Audio-Able-Insight-to-Support-Blind",
-      "homepage": null,
-      "created_at": "2024-09-23T02:19:08Z",
-      "updated_at": "2026-04-24T05:40:25Z",
-      "pushed_at": "2026-04-24T05:40:21Z"
     },
     {
       "name": "EE6008",
@@ -927,94 +998,141 @@ window.PORTFOLIO_DATA = {
   ],
   "credentials": [
     {
-      "id": "mace-ireland",
-      "category": "Experience",
-      "title": "Sales Analyst, Mace Ireland",
-      "issuer": "Mace Ireland \u00b7 Nov 2025 to Present",
-      "description": "Analysing daily sales, profit margins, stock discrepancies, and building custom reporting dashboards for store reordering and pricing.",
-      "file": null,
-      "status": "Current Role"
-    },
-    {
       "id": "kodebloom-internship",
       "category": "Experience",
       "title": "Full Stack Developer Intern Certificate",
-      "issuer": "KodeBloom Technology and Services Pvt. Ltd. \u00b7 Feb 2025 to Jul 2025",
-      "description": "Internship completion certificate verifying REST API, MongoDB, authentication, Figma UI, and agile sprint delivery on internal CRM tools.",
-      "file": null,
-      "status": "Certificate ready to attach"
+      "issuer": "KodeBloom Technology and Services Pvt. Ltd. \u00b7 Secunderabad (Remote) \u00b7 Feb 2025 to Jul 2025",
+      "description": "Built 12 REST API endpoints across 5 MongoDB collections for an internal CRM used by ~20 people across 12 two-week sprints; cut dashboard load times by 30%, fixed 15+ bugs, wrote 25+ unit tests, designed 6 Figma screens, and joined 30+ code reviews.",
+      "file": "assets/docs/kodebloom-internship-certificate.pdf",
+      "status": "Certificate PDF hosted"
     },
     {
       "id": "inlustro-internship",
       "category": "Experience",
       "title": "InLustro Internship Certificate and Recommendation Letter",
-      "issuer": "InLustro Learning Pvt. Ltd. \u00b7 Sept 2023 to Mar 2024",
-      "description": "Completion certificate and recommendation letter signed by Abhishek Mehta (Co founder and COO) for front end engineering on the eHub marketplace.",
+      "issuer": "InLustro Learning Pvt. Ltd. \u00b7 Chennai \u00b7 Sept 2023 to Mar 2024",
+      "description": "One of two front-end developers building eHub (8 core pages in HTML, CSS, JavaScript, Bootstrap), handed over at about 80% completion after six months; integrated Firebase auth and database with 200+ listings across 3 user roles, 15+ views, 24 weekly demos, and 10+ UI/UX revisions.",
+      "file": "assets/docs/inlustro-internship-certificate.pdf",
+      "status": "Certificate & Letter PDFs hosted",
+      "secondary_file": "assets/docs/inlustro-recommendation-letter.pdf",
+      "secondary_label": "Open Recommendation Letter (PDF) \u2197"
+    },
+    {
+      "id": "mace-ireland",
+      "category": "Experience",
+      "title": "Sales Analyst, Mace Ireland",
+      "issuer": "Mace Ireland \u00b7 Limerick \u00b7 Nov 2025 to Present",
+      "description": "Analyse weekly profit margins and sales across 12 product categories and 1,500+ SKUs (high-margin sales up 10%); replaced 4 manual Excel spreadsheets with automated dashboards (~3 hours/week saved); flag 15+ slow-moving or overstocked lines monthly, helping reduce stock loss by 5%.",
       "file": null,
-      "status": "Letter & certificate ready to attach"
+      "status": "Current Role"
     },
     {
       "id": "audible-sight-patent",
       "category": "Patent",
-      "title": "Audible Sight Patent Filing (2023)",
-      "issuer": "Co inventor (four co inventors) \u00b7 Edge AI Wearable",
-      "description": "Patent filing covering the offline camera capture, YOLOv9 detection, confidence filtering, and spoken audio feedback pipeline for visually impaired users.",
-      "file": null,
-      "status": "Patent record ready to attach"
-    },
-    {
-      "id": "ul-meng",
-      "category": "Education",
-      "title": "M.Eng in Computer Vision and Artificial Intelligence",
-      "issuer": "University of Limerick \u00b7 2025 to 2026 \u00b7 GPA 3.6/4.0",
-      "description": "Master's degree and OrganicLink dissertation completed with the Digital Futures Innovation Lab (CE6013).",
-      "file": null,
-      "status": "Degree & transcript ready to attach"
-    },
-    {
-      "id": "mlrit-btech",
-      "category": "Education",
-      "title": "B.Tech in Artificial Intelligence and Machine Learning",
-      "issuer": "MLR Institute of Technology \u00b7 2021 to 2025 \u00b7 CGPA 8.56/10",
-      "description": "First Class Honours degree covering algorithms, databases, machine learning, computer vision, and software engineering.",
-      "file": null,
-      "status": "Degree & transcript ready to attach"
+      "title": "Audible Sight \u2014 patent co-inventor",
+      "issuer": "Indian patent application 202341067746 \u00b7 MLR Institute of Technology",
+      "description": "One of four named co-inventors on Indian patent application 202341067746 (filed 10 October 2023, published 24 November 2023, awaiting request for examination) covering the YOLOv7 + gTTS assistive-vision wearable.",
+      "file": "assets/docs/audible-sight-patent-application-202341067746.pdf",
+      "status": "Patent PDF hosted"
     },
     {
       "id": "aws-ml",
       "category": "Certifications",
-      "title": "AWS Academy Machine Learning Foundations",
-      "issuer": "Amazon Web Services Academy \u00b7 Apr 2026",
-      "description": "Foundational machine learning concepts, model training, evaluation, and AWS SageMaker cloud workflows.",
+      "title": "AWS Academy Graduate \u2014 Machine Learning Foundations",
+      "issuer": "Amazon Web Services (AWS) \u00b7 Apr 2026",
+      "description": "Training badge covering Machine Learning and AWS SageMaker foundations.",
       "file": null,
-      "status": "Credential ready to attach"
+      "status": "LinkedIn verified"
     },
     {
       "id": "aws-cloud",
       "category": "Certifications",
-      "title": "AWS Academy Cloud Foundations",
-      "issuer": "Amazon Web Services Academy \u00b7 Apr 2026",
-      "description": "Core AWS cloud architecture, IAM security, networking, compute, storage, and monitoring fundamentals.",
+      "title": "AWS Academy Graduate \u2014 Cloud Foundations",
+      "issuer": "Amazon Web Services (AWS) \u00b7 Apr 2026",
+      "description": "Training badge covering Cloud Applications and AWS architecture.",
       "file": null,
-      "status": "Credential ready to attach"
+      "status": "LinkedIn verified"
     },
     {
-      "id": "ibm-ai",
+      "id": "microsoft-ai-fest",
       "category": "Certifications",
-      "title": "IBM Introduction to Artificial Intelligence",
-      "issuer": "IBM SkillsBuild / Coursera",
-      "description": "Core artificial intelligence principles, machine learning concepts, and real world ethical deployment.",
+      "title": "AI Skills Fest 2026",
+      "issuer": "Microsoft \u00b7 Jun 2026",
+      "description": "Verified Credly credential for AI Skills Fest 2026.",
       "file": null,
-      "status": "Credential ready to attach"
+      "status": "LinkedIn verified"
     },
     {
       "id": "cisco-pcap",
       "category": "Certifications",
-      "title": "Cisco PCAP Programming Essentials in Python",
-      "issuer": "Cisco Networking Academy",
-      "description": "Python data structures, object oriented programming, modules, exceptions, and software engineering practices.",
+      "title": "PCAP \u2014 Certified Associate in Python Programming",
+      "issuer": "Cisco \u00b7 May 2024",
+      "description": "Certified Associate in Python Programming.",
+      "file": "assets/docs/cisco-pcap-python-certificate.pdf",
+      "status": "Certificate PDF hosted"
+    },
+    {
+      "id": "coursera-ai",
+      "category": "Certifications",
+      "title": "Introduction to Artificial Intelligence (AI)",
+      "issuer": "IBM via Coursera \u00b7 Jun 2023",
+      "description": "Foundational artificial intelligence certification verified on LinkedIn.",
+      "file": "assets/docs/ibm-coursera-intro-to-ai-certificate.pdf",
+      "status": "Certificate PDF hosted"
+    },
+    {
+      "id": "ul-meng",
+      "category": "Education",
+      "title": "M.Eng Computer Vision and AI",
+      "issuer": "University of Limerick \u00b7 GPA 3.6/4.0",
+      "description": "Postgraduate degree in Computer Vision and AI including the OrganicLink dissertation.",
       "file": null,
-      "status": "Credential ready to attach"
+      "status": "University record"
+    },
+    {
+      "id": "mlrit-btech",
+      "category": "Education",
+      "title": "B.Tech AI and Machine Learning",
+      "issuer": "MLR Institute of Technology \u00b7 CGPA 8.56/10",
+      "description": "Undergraduate degree in Artificial Intelligence and Machine Learning.",
+      "file": null,
+      "status": "University record"
+    },
+    {
+      "id": "cisco-ccna",
+      "category": "Certifications",
+      "title": "CCNAv7: Introduction to Networks",
+      "issuer": "Cisco Networking Academy \u00b7 Jun 2024",
+      "description": "Completed CCNAv7: Introduction to Networks covering switches, routers, Ethernet, IPv4/IPv6 addressing, OSI model, and network troubleshooting.",
+      "file": "assets/docs/cisco-ccnav7-networks-certificate.pdf",
+      "status": "Certificate PDF hosted"
+    },
+    {
+      "id": "inlustro-prolog",
+      "category": "Certifications",
+      "title": "Hands-on Training and Bootcamp on Prolog Programming",
+      "issuer": "InLustro Learning & MLRIT \u00b7 Jun 2023",
+      "description": "Two-day hands-on training and bootcamp on Prolog programming facilitated with the Department of AI & ML, MLRIT.",
+      "file": "assets/docs/inlustro-prolog-bootcamp-certificate.pdf",
+      "status": "Certificate PDF hosted"
+    },
+    {
+      "id": "coursera-react",
+      "category": "Certifications",
+      "title": "React.js Tutorial (ReactJS for Beginners)",
+      "issuer": "W3Schools via Coursera \u00b7 Dec 2023",
+      "description": "Non-credit course authorised by W3Schools and offered through Coursera.",
+      "file": "assets/docs/coursera-reactjs-certificate.pdf",
+      "status": "Certificate PDF hosted"
+    },
+    {
+      "id": "codeclause-java",
+      "category": "Certifications",
+      "title": "Java Development Certificate of Completion",
+      "issuer": "CodeClause / Sprint \u00b7 Sep 2023",
+      "description": "Completed Java Development webinar with CodeClause and Sprint.",
+      "file": "assets/docs/codeclause-java-certificate.pdf",
+      "status": "Certificate PDF hosted"
     }
   ]
 };

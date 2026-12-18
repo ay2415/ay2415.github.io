@@ -1,23 +1,23 @@
 (() => {
-  const CACHE_KEY = 'ay2415_gh_cache_v7';
+  const CACHE_KEY = 'ay2415_gh_cache_v8';
   const CACHE_TTL_MS = 30 * 60 * 1000;
 
   const SKILL_GROUPS = {
     'AI and ML': {
       desc: 'Training, evaluating, and governing machine learning, computer vision, NLP, and local LLM workflows.',
-      tools: ['Python', 'PyTorch', 'XGBoost', 'Scikit Learn', 'YOLOv8 and v9', 'ResNet18', 'DistilBERT', 'Ollama', 'LangChain', 'LangGraph', 'ChromaDB']
+      tools: ['PyTorch', 'TensorFlow Lite', 'scikit-learn', 'XGBoost', 'Hugging Face', 'DistilBERT', 'ResNet-18', 'YOLOv8', 'OpenCV', 'RAG with ChromaDB', 'LangGraph', 'Ollama', 'Edge Impulse', 'Perceptual Hashing']
     },
     'Software (SDE)': {
-      desc: 'Building clean REST APIs, WebSocket services, authentication, database schemas, and responsive web front ends.',
-      tools: ['Python', 'FastAPI', 'React 18', 'JavaScript', 'Java', 'PostgreSQL', 'MongoDB', 'SQLite', 'Docker', 'REST APIs', 'Pytest', 'Git']
+      desc: 'Building clean REST APIs, WebSocket services, authentication, database schemas, state machines, and responsive web front ends.',
+      tools: ['Python', 'FastAPI', 'Flask', 'React', 'TypeScript', 'Node.js', 'REST APIs', 'JWT Authentication', 'SQLAlchemy', 'PostgreSQL', 'MongoDB', 'State Machines', 'MicroPython', 'pytest', 'Git']
     },
     'Data Analytics': {
-      desc: 'Turning retail inventory logs, customer churn datasets, and multi million row financial streams into clear insights.',
-      tools: ['SQL', 'Python', 'Pandas', 'NumPy', 'Power BI', 'Streamlit', 'Plotly', 'K Means Clustering', 'Exploratory Data Analysis', 'Feature Engineering']
+      desc: 'Turning retail inventory logs, customer churn datasets, and transaction streams into clear dashboards and measurable operational gains.',
+      tools: ['SQL', 'SQLite', 'Power BI', 'Python', 'Pandas', 'NumPy', 'Plotly', 'Streamlit', 'RFM Analysis', 'SHAP']
     },
     'Edge and Cloud': {
-      desc: 'Running real time computer vision offline on Raspberry Pi hardware and deploying cloud ML systems.',
-      tools: ['AWS SageMaker', 'AWS Lambda', 'API Gateway', 'S3 and DynamoDB', 'Microsoft Azure', 'Raspberry Pi 4', 'OpenCV', 'ONNX Runtime', 'GitHub Actions']
+      desc: 'Deploying serverless inference APIs on AWS alongside offline embedded computer vision on microcontroller hardware.',
+      tools: ['AWS Lambda', 'API Gateway', 'Amazon S3', 'Amazon SageMaker', 'DynamoDB', 'IAM', 'CloudWatch', 'Azure', 'Docker', 'CI/CD', 'GitHub Actions', 'Postman']
     }
   };
 
@@ -128,6 +128,15 @@
     const feed = document.getElementById('featuredFeed');
     if (!feed) return;
 
+    if (feed.dataset.static === 'true') {
+      feed.querySelectorAll('.exp-card[data-roles]').forEach(card => {
+        const roles = (card.dataset.roles || '').split(',').map(s => s.trim());
+        const show = state.featuredRole === 'All' || roles.includes(state.featuredRole);
+        card.style.display = show ? '' : 'none';
+      });
+      return;
+    }
+
     let featured = (state.data.repos || []).filter(r => r.featured);
     if (state.featuredRole !== 'All') {
       featured = featured.filter(r => (r.roles || [r.role]).includes(state.featuredRole));
@@ -180,13 +189,61 @@
     });
     document.querySelectorAll('.exp-card[data-exp-key]').forEach(card => {
       const show = state.expFilter === 'All' || card.dataset.expKey === state.expFilter;
-      card.style.display = show ? 'block' : 'none';
+      card.style.display = show ? '' : 'none';
     });
   }
 
   function renderCredentials() {
     const grid = document.getElementById('credentialsGrid');
     if (!grid) return;
+
+    const patentCard = document.getElementById('patentCard');
+    if (grid.dataset.static === 'true') {
+      grid.querySelectorAll('.cred-exp-dyn').forEach(el => el.remove());
+
+      if (state.credCategory === 'Experience') {
+        grid.querySelectorAll('.credential-card[data-cred-cat]').forEach(c => { c.style.display = 'none'; });
+        if (patentCard) patentCard.style.display = 'none';
+
+        const expCreds = (state.data.credentials || []).filter(c => c.category === 'Experience');
+        expCreds.forEach(cred => {
+          const el = document.createElement('article');
+          el.className = 'credential-card cred-exp-dyn';
+          el.innerHTML = `
+            <div>
+              <div class="credential-top">
+                <span class="pill-badge">${escapeHtml(cred.category)}</span>
+                <span class="credential-status">${escapeHtml(cred.status || 'Verified')}</span>
+              </div>
+              <h3 class="credential-title">${escapeHtml(cred.title)}</h3>
+              <div class="credential-issuer">${escapeHtml(cred.issuer)}</div>
+              <p class="credential-desc">${escapeHtml(cred.description)}</p>
+            </div>
+            <div class="project-row-foot" style="margin-top:0.4rem;padding-top:0.75rem">
+              <button type="button" class="text-link" data-open-doc="${escapeHtml(cred.id)}">View Record →</button>
+              <button type="button" class="text-link" style="color:var(--muted);font-weight:500" data-share-doc="${escapeHtml(cred.id)}">Copy resume link</button>
+            </div>
+          `;
+          el.querySelector('[data-open-doc]')?.addEventListener('click', () => openDocModal(cred.id));
+          el.querySelector('[data-share-doc]')?.addEventListener('click', () => {
+            const url = `${window.location.origin}${window.location.pathname}?doc=${encodeURIComponent(cred.id)}`;
+            navigator.clipboard?.writeText(url);
+            showToast('Copied direct credential link');
+          });
+          grid.appendChild(el);
+        });
+        return;
+      }
+
+      grid.querySelectorAll('.credential-card[data-cred-cat]').forEach(card => {
+        const show = state.credCategory === 'All' || card.dataset.credCat === state.credCategory;
+        card.style.display = show ? '' : 'none';
+      });
+      if (patentCard) {
+        patentCard.style.display = (state.credCategory === 'All' || state.credCategory === 'Patent') ? '' : 'none';
+      }
+      return;
+    }
 
     const creds = (state.data.credentials || []).filter(c =>
       state.credCategory === 'All' || c.category === state.credCategory
@@ -328,8 +385,8 @@
       </div>
 
       <div style="display:flex;flex-wrap:wrap;gap:0.85rem;margin-top:1.5rem">
-        ${repo.html_url ? `<a href="${escapeHtml(repo.html_url)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">View Repository on GitHub ↗</a>` : ''}
-        ${repo.homepage ? `<a href="${escapeHtml(repo.homepage)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Open Live Demo ↗</a>` : ''}
+        ${repo.html_url ? `<a href="${escapeHtml(repo.html_url)}" target="_blank" rel="noopener noreferrer" class="btn-coral btn-sm">View Repository on GitHub ↗</a>` : ''}
+        ${repo.homepage ? `<a href="${escapeHtml(repo.homepage)}" target="_blank" rel="noopener noreferrer" class="btn-coral-outline btn-sm">Open Document / Demo ↗</a>` : ''}
       </div>
     `;
 
@@ -373,7 +430,8 @@
       ${previewHtml}
       ${cred.file ? `
         <div style="display:flex;flex-wrap:wrap;gap:0.85rem;margin-top:1.25rem">
-          <a href="${escapeHtml(cred.file)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Open Full Document ↗</a>
+          <a href="${escapeHtml(cred.file)}" target="_blank" rel="noopener noreferrer" class="btn-coral btn-sm">Open Document (PDF) ↗</a>
+          ${cred.secondary_file ? `<a href="${escapeHtml(cred.secondary_file)}" target="_blank" rel="noopener noreferrer" class="btn-coral-outline btn-sm">${escapeHtml(cred.secondary_label || 'Open Second Document ↗')}</a>` : ''}
         </div>
       ` : ''}
     `;
@@ -531,14 +589,40 @@
     }
   }
 
+  function initMobileCardToggles() {
+    document.querySelectorAll('.exp-card').forEach(card => {
+      if (card.querySelector('.mobile-card-toggle')) return;
+      const list = card.querySelector('.timeline-bullets');
+      if (!list) return;
+      const items = list.querySelectorAll('li');
+      if (items.length <= 2) return;
+
+      card.classList.add('is-collapsible');
+      const extra = items.length - 2;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'mobile-card-toggle';
+      btn.setAttribute('aria-expanded', 'false');
+      const collapsedLabel = `Show ${extra} more ${extra === 1 ? 'point' : 'points'} ↓`;
+      btn.textContent = collapsedLabel;
+      btn.addEventListener('click', () => {
+        const expanded = card.classList.toggle('is-expanded');
+        btn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+        btn.textContent = expanded ? 'Show fewer ↑' : collapsedLabel;
+      });
+      list.insertAdjacentElement('afterend', btn);
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
+    document.body.classList.add('has-js');
     initTheme();
     initChrome();
-    renderSkills();
     renderFeatured();
     filterExperience();
     renderCredentials();
     renderCatalog();
+    initMobileCardToggles();
     initContact();
     initVisitorCounter();
     handleDeepLinks();
