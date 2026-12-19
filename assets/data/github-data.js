@@ -1007,9 +1007,18 @@ window.PORTFOLIO_DATA = {
       "status": "Certificate PDF hosted"
     },
     {
+      "id": "tela-solutions-internship",
+      "category": "Experience",
+      "title": "Web Development Intern — Internship Offer Letter",
+      "issuer": "Tela Solutions \u00b7 Annamalai University Website Portal Modernization \u00b7 Dec 2023 to May 2024",
+      "description": "Redesigned 15+ legacy fixed-width pages into a responsive Bootstrap grid across mobile, tablet, and desktop; consolidated department content into 6 unified templates reducing navigation depth from 4-5 clicks to 2 clicks; added 6 accessibility/utility controls, 5 interactive components (Swiper, Glightbox, AOS, news ticker, Google Maps), and standardised a reusable PHP contact-form template across 10+ pages.",
+      "file": "assets/docs/tela-solutions-internship-letter.pdf",
+      "status": "Offer Letter PDF hosted"
+    },
+    {
       "id": "inlustro-internship",
       "category": "Experience",
-      "title": "InLustro Internship Certificate and Recommendation Letter",
+      "title": "Full Stack Development Intern — Certificate and Recommendation Letter",
       "issuer": "InLustro Learning Pvt. Ltd. \u00b7 Chennai \u00b7 Sept 2023 to Mar 2024",
       "description": "One of two front-end developers building eHub (8 core pages in HTML, CSS, JavaScript, Bootstrap), handed over at about 80% completion after six months; integrated Firebase auth and database with 200+ listings across 3 user roles, 15+ views, 24 weekly demos, and 10+ UI/UX revisions.",
       "file": "assets/docs/inlustro-internship-certificate.pdf",

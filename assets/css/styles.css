@@ -697,7 +697,7 @@ h1, h2, h3, .heading-font {
 /* Experience Cards */
 .exp-timeline {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 1.5rem;
 }
 .exp-card {
