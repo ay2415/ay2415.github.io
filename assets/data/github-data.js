@@ -1018,7 +1018,7 @@ window.PORTFOLIO_DATA = {
     {
       "id": "inlustro-internship",
       "category": "Experience",
-      "title": "Full Stack Development Intern — Certificate and Recommendation Letter",
+      "title": "Full Stack Developer Intern — Certificate and Recommendation Letter",
       "issuer": "InLustro Learning Pvt. Ltd. \u00b7 Chennai \u00b7 Sept 2023 to Mar 2024",
       "description": "One of two front-end developers building eHub (8 core pages in HTML, CSS, JavaScript, Bootstrap), handed over at about 80% completion after six months; integrated Firebase auth and database with 200+ listings across 3 user roles, 15+ views, 24 weekly demos, and 10+ UI/UX revisions.",
       "file": "assets/docs/inlustro-internship-certificate.pdf",
